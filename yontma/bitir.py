@@ -5,7 +5,7 @@ from scipy.ndimage import gaussian_filter as G
 c=sys.argv[1];j=json.load(open(c.replace('.png','.json')));U=np.load(c.replace('.png','.npz'))['U'];M=np.load(c.replace('.png','.npz'))['M'];I=np.asarray(Image.open(c.replace('.png','_h.png')).convert('RGB'),np.float32)/255;H,W,_=I.shape;L=I**2.2;k=W/1600;r=np.random.default_rng(j['no'])
 if j['sis']:
     a,b,rk,mx=j['sis'];y=np.linspace(0,1,H)[:,None];n=sum(G(r.random((H,W)),s*k)/ (G(r.random((H,W)),s*k).std()*6) for s in(140,60));n=np.clip((n-n.mean())+1,.4,1.6);f=np.clip(1-np.exp(-np.clip(U-a,0,None)/b*2*n),0,mx);gk=mx*np.exp(-np.clip(j.get('ufuk',.62)-y,0,1)*7)*.5*np.clip(n,.7,1.3);f=np.clip(f*M+gk*(1-M),0,1);f=G(f.astype(np.float32),.8*k)[...,None];L=L*(1-f)+np.array(rk)*f
-if j['no']==1:
+if j['no'] in(1,5):
     def nz(sx,sy): q=G(r.random((H,W)).astype(np.float32),(sy*k,sx*k));return (q-q.mean())/q.std()
     y=np.linspace(0,1,H)[:,None];al=np.clip(.5+.32*nz(38,95)+.16*nz(14,34)+(y-.62)*2.3,0,1.6)**2.2;al=G(al,7*k)[...,None]*np.array([1.5,.36,.05])+np.clip(G(al,5*k)-.95,0,1)[...,None]*np.array([.9,.6,.16])
     ar=G(1-M*(U<9),1.2*k)[...,None];on=G(1-M*(U<60),1.2*k)[...,None];L+=al*(ar*.3+on*.7)*.75

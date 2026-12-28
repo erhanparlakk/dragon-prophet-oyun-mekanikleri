@@ -2,15 +2,25 @@
 // canlandirma golgelendiricide yapilir: kanat, cene, bacak, kuyruk
 import {THREE,V,rider,setQ} from './lib.js';
 
-export const TIP={alev:{ad:'Alev',renk:'#ff7a3c',yener:'doga'},doga:{ad:'Doğa',renk:'#a9c94a',yener:'firtina'},firtina:{ad:'Fırtına',renk:'#4fd0e0',yener:'golge'},golge:{ad:'Gölge',renk:'#b98bff',yener:'alev'}};
+// her tip iki tipi yener, ikisine yenilir
+export const TIP={alev:{ad:'Alev',renk:'#ff7a3c',yener:['doga','buz'],guc:'Alev seli',ga:'önüne kesintisiz alev püskürtür'},doga:{ad:'Doğa',renk:'#a9c94a',yener:['firtina','tas'],guc:'Yeşil soluk',ga:'canını yeniler ve hasarı azaltır'},firtina:{ad:'Fırtına',renk:'#4fd0e0',yener:['golge','buz'],guc:'Yıldırım zinciri',ga:'üç hedefe birden çarpar'},golge:{ad:'Gölge',renk:'#b98bff',yener:['alev','tas'],guc:'Gölge yürüyüşü',ga:'dört saniye hasar almaz, daha sert vurur'},buz:{ad:'Buz',renk:'#a8e4ff',yener:['doga','golge'],guc:'Ayaz',ga:'çevredeki hedefleri dondurur'},tas:{ad:'Taş',renk:'#d9ac6c',yener:['alev','firtina'],guc:'Kaya yağmuru',ga:'hedefin üstüne kaya düşürür'}};
 export const TUR={
- alaz:{ad:'Alaz',tip:'alev',can:110,guc:9,hiz:27,ten:[1,.72,.6],zar:'#d8481c',puruz:.55},
- yosun:{ad:'Yosunboynuz',tip:'doga',can:135,guc:9,hiz:24,zar:'#a8742c',puruz:.8,yirtik:1},
- firtina:{ad:'Fırtına Taçlı',tip:'firtina',can:115,guc:11,hiz:31,zar:'#2fa3a0',puruz:.38,kiv:1},
- gece:{ad:'Gecepençe',tip:'golge',can:125,guc:13,hiz:29,ten:[.62,.62,.72],zar:'#8a1c22',puruz:.45}
+ alaz:{ad:'Alaz',tip:'alev',can:110,guc:9,hiz:27,ten:[1,.72,.6],zar:'#d8481c',puruz:.55,yer:'İlk ejderhan'},
+ yosun:{ad:'Yosunboynuz',tip:'doga',can:135,guc:9,hiz:24,zar:'#a8742c',puruz:.8,yirtik:1,yer:'Ana adanın doğusundaki çayır'},
+ mercan:{ad:'Mercansırt',ten:[1.9,1.12,1.1],tip:'doga',can:120,guc:11,hiz:28,zar:'#3fb8b0',puruz:.4,yer:'Doğudaki mercan adası'},
+ firtina:{ad:'Fırtına Taçlı',tip:'firtina',can:115,guc:11,hiz:31,zar:'#2fa3a0',puruz:.38,kiv:1,yer:'Batıdaki kayalık'},
+ kum:{ad:'Kumgezer',ten:[1.65,1.3,.9],tip:'tas',can:140,guc:11,hiz:27,zar:'#d09048',puruz:.7,yer:'Batıdaki kum adası'},
+ gece:{ad:'Gecepençe',tip:'golge',can:125,guc:13,hiz:29,ten:[.62,.62,.72],zar:'#8a1c22',puruz:.45,yer:'Karanlık ada'},
+ kiragi:{ad:'Kırağı',ten:[1.55,1.75,1.95],tip:'buz',can:128,guc:13,hiz:30,zar:'#9fcfe8',puruz:.3,yer:'Buz Dişi\'nin zirvesi'},
+ kaya:{ad:'Taşsırt',ten:[1.3,1.08,.86],tip:'tas',can:175,guc:13,hiz:23,zar:'#9a7248',puruz:.85,boy:1.12,yer:'Kül Adası\'nın kıyısı'},
+ gok:{ad:'Şimşekpençe',ten:[1.75,1.5,.62],tip:'firtina',can:122,guc:14,hiz:34,zar:'#ffd83a',puruz:.4,melez:['alaz','firtina']},
+ batak:{ad:'Bataklık Naibi',ten:[1.15,1.4,.8],tip:'golge',can:150,guc:13,hiz:28,zar:'#a65cc4',puruz:.35,kiv:1,melez:['yosun','gece']},
+ safak:{ad:'Şafakkanat',ten:[2.1,1.62,1.05],tip:'buz',can:135,guc:15,hiz:33,zar:'#ffc56a',puruz:.35,melez:['alaz','kiragi']},
+ karakor:{ad:'Karakor',ten:[1.7,1.45,1.4],tip:'alev',can:180,guc:17,hiz:30,zar:'#ff4a14',puruz:.55,kor:1,boy:1.1,yer:'Yanardağın krateri'}
 };
+export const melezi=(a,b)=>Object.keys(TUR).find(k=>TUR[k].melez&&(TUR[k].melez.join()===a+','+b||TUR[k].melez.join()===b+','+a));
 // kalitsal renkler: derinin ve zarin rengini carpar. Tipin rengi melez yavruya gecer
-export const RENK={alev:{ad:'Kor',c:[1.55,.85,.62]},doga:{ad:'Yosun',c:[.9,1.3,.62]},firtina:{ad:'Deniz',c:[.62,1.2,1.5]},golge:{ad:'Gece',c:[.72,.6,1.05]},altin:{ad:'Altın',c:[2.1,1.6,.6]}};
+export const RENK={alev:{ad:'Kor',c:[1.55,.85,.62]},doga:{ad:'Yosun',c:[.9,1.3,.62]},firtina:{ad:'Deniz',c:[.62,1.2,1.5]},golge:{ad:'Gece',c:[.72,.6,1.05]},buz:{ad:'Ayaz',c:[1.2,1.4,1.65]},tas:{ad:'Toprak',c:[1.3,1.02,.72]},altin:{ad:'Altın',c:[2.1,1.6,.6]}};
 
 // ayni malzemeli parcalari tek geometride topla
 function collect(root,sel){root.updateMatrixWorld(true);const o={pos:[],nor:[],uv:[],col:[],k:[],ix:[]};const c=new THREE.Color(),v=V(0,0,0),nm=new THREE.Matrix3();
@@ -34,11 +44,13 @@ function coz(buf){const n=new DataView(buf).getUint32(0,true),j=JSON.parse(new T
  return r}
 function gozDoku([ic,dis]){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,6,64,64,60);q.addColorStop(0,ic);q.addColorStop(.55,ic);q.addColorStop(.85,dis);q.addColorStop(1,'#0a0504');g.fillStyle=q;g.fillRect(0,0,128,128);g.strokeStyle='#0004';for(let i=0;i<70;i++){const a=i*.0898;g.beginPath();g.moveTo(64+Math.cos(a)*16,64+Math.sin(a)*16);g.lineTo(64+Math.cos(a)*54,64+Math.sin(a)*54);g.stroke()}g.fillStyle='#000';g.beginPath();g.ellipse(64,64,8,50,0,0,7);g.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function gozGeo(j){const o={pos:[],nor:[],uv:[],col:[],k:[],ix:[]};for(const e of j.goz){const g=new THREE.SphereGeometry(j.gozr,14,10),d=V(...e.d).normalize(),y=V(0,1,0).addScaledVector(d,-d.y).normalize(),x=V(0,0,0).crossVectors(y,d),p=g.attributes.position,b=o.pos.length/3,v=V(0,0,0);
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);o.uv.push(.5+v.dot(x)/j.gozr*.5,.5+v.dot(y)/j.gozr*.5);o.nor.push(v.x/j.gozr,v.y/j.gozr,v.z/j.gozr);v.addScaledVector(d,-j.gozr*.42);o.pos.push(v.x+e.p[0],v.y+e.p[1],v.z+e.p[2]);o.col.push(1,1,1);o.k.push(0)}for(const i of g.index.array)o.ix.push(i+b)}
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);o.uv.push(.5+v.dot(x)/j.gozr*.5,.5+v.dot(y)/j.gozr*.5);o.nor.push(v.x/j.gozr,v.y/j.gozr,v.z/j.gozr);v.addScaledVector(d,-j.gozr*.56);o.pos.push(v.x+e.p[0],v.y+e.p[1],v.z+e.p[2]);o.col.push(1,1,1);o.k.push(0)}for(const i of g.index.array)o.ix.push(i+b)}
  return geo(o,o)}
-export async function yukle(ilerle=()=>{}){const L=new THREE.TextureLoader();let n=0;const T=4*3+2,say=x=>{ilerle(++n/T);return x},dk=(u,s,ters=false)=>L.loadAsync(u).then(t=>{t.flipY=ters;t.anisotropy=4;if(s)t.colorSpace=THREE.SRGBColorSpace;return say(t)});
- const[zar,yir]=await Promise.all([dk('model/zar.jpg',1),dk('model/yirtik.jpg')]);zar.wrapS=yir.wrapS=THREE.RepeatWrapping;
- await Promise.all(Object.keys(TUR).map(async k=>{const[b,r,nm]=await Promise.all([fetch(`model/${k}.bin`).then(x=>{if(!x.ok)throw Error(k+' modeli yok');return x.arrayBuffer()}).then(say),dk(`model/${k}_r.jpg`,1,true),dk(`model/${k}_n.jpg`,0,true)]);const g=coz(b);M_[k]={...g,eye:gozGeo(g.j),r,nm,zar,yir,gz:gozDoku(g.j.gozc)}}))}
+const L_=new THREE.TextureLoader(),BK={},dk=(u,s,ters=false)=>L_.loadAsync(u).then(t=>{t.flipY=ters;t.anisotropy=4;if(s)t.colorSpace=THREE.SRGBColorSpace;return t});let ortak;
+const ikili=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
+export const hazir=k=>!!M_[k];
+// tur modelini bir kez indirir; ayni istek ikinci kez beklemez
+export function iste(k){return BK[k]??=(async()=>{ortak??=Promise.all([dk('model/zar.jpg',1),dk('model/yirtik.jpg')]).then(a=>{for(const t of a)t.wrapS=THREE.RepeatWrapping;return a});const[[zar,yir],b,r,nm]=await Promise.all([ortak,fetch(`model/${k}.json`).then(x=>{if(!x.ok)throw Error(k+' modeli yok');return x.json()}),dk(`model/${k}_r.jpg`,1,true),dk(`model/${k}_n.jpg`,0,true)]);const g=coz(ikili(b.b));M_[k]={...g,eye:gozGeo(g.j),r,nm,zar,yir,gz:gozDoku(g.j.gozc)}})().catch(e=>{delete BK[k];throw e})}
 
 const HEAD=`attribute float aK,aW;attribute vec3 aFold,aFoldN;uniform float uT,uFlap,uFold,uFly,uJaw,uLook,uNod,uTail,uKiv;uniform vec3 uJp;uniform vec3 uHip[4];uniform float uLeg[4];
 void rot(inout vec2 a,float r){float c=cos(r),s=sin(r);a=vec2(a.x*c-a.y*s,a.x*s+a.y*c);}
@@ -51,20 +63,22 @@ void df(inout vec3 p,inout vec3 n){p=mix(p,aFold,uFold);n=normalize(mix(n,aFoldN
  float f=max(p.z-1.4,0.);p.x+=uLook*f*f*.16;p.y+=uNod*f*f*.13;}`;
 function patch(m,U){m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HEAD);
   if(m.isMeshDepthMaterial)s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position,dn=vec3(0.,1.,0.);df(transformed,dn);');
-  else s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normal,dpos=position;df(dpos,objectNormal);').replace('#include <begin_vertex>','vec3 transformed=dpos;')};m.customProgramCacheKey=()=>'ejder'+m.type;return m}
+  else s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normal,dpos=position;df(dpos,objectNormal);').replace('#include <begin_vertex>','vec3 transformed=dpos;');if(m.userData.kor){s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 kP;').replace('vec3 transformed=dpos;','vec3 transformed=dpos;kP=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 kP;uniform float uTail;float kg(vec3 p){vec3 i=floor(p-.5),f=p-i;float a=9.,b=9.;for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){vec3 g=vec3(x,y,z),q=i+g;vec3 r=g+fract(sin(vec3(dot(q,vec3(127.1,311.7,74.7)),dot(q,vec3(269.5,183.3,246.1)),dot(q,vec3(113.5,271.9,124.6))))*43758.5)-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(b)-sqrt(a);}').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat kk=smoothstep(.075,.0,kg(kP*vec3(1.9,1.9,1.3)))*smoothstep(3.3,1.2,kP.y);totalEmissiveRadiance+=vec3(2.4,.42,.05)*kk*(.65+.35*sin(uTail*1.6+kP.z));')}};m.customProgramCacheKey=()=>'ejder'+m.type+(m.userData.kor||'');return m}
 
 let riderGeo,riderMat;
-export function makeDragon(kind,rk){const g=M_[kind],t=TUR[kind],G=new THREE.Group();G.rotation.order='YXZ';
+export const DUSMAN={kuzgun:{zar:'#ff6a2a',puruz:.7}};
+export function makeDragon(kind,rk){const g=M_[kind],t=TUR[kind]||DUSMAN[kind],G=new THREE.Group();G.rotation.order='YXZ';
  const U={};for(const k of['uT','uFlap','uFold','uFly','uJaw','uLook','uNod','uTail','uKiv'])U[k]={value:0};U.uFold.value=1;U.uKiv.value=t.kiv||0;U.uJp={value:V(...g.j.J)};U.uHip={value:HIP};U.uLeg={value:[0,0,0,0]};
  const M=THREE.MeshStandardMaterial,D=2,R_=RENK[rk]?.c||[1,1,1];
  const mats={skin:new M({map:g.r,normalMap:g.nm,normalScale:new THREE.Vector2(1.15,1.15),roughness:t.puruz,metalness:.05}),hard:new M({vertexColors:true,roughness:.38,side:D}),mem:new M({vertexColors:true,map:g.zar,bumpMap:g.zar,bumpScale:.9,side:D,roughness:.82,emissive:t.zar,emissiveMap:g.zar,emissiveIntensity:.22,...(t.yirtik?{alphaMap:g.yir,alphaTest:.5}:{})}),eye:new M({map:g.gz,emissiveMap:g.gz,emissive:'#fff',emissiveIntensity:.55,roughness:.1})};
  mats.skin.color.setRGB(...R_.map((v,i)=>v*(t.ten?.[i]??1)));mats.mem.color.setRGB(...R_);mats.mem.emissive.multiply(mats.mem.color);
+ if(t.kor){mats.mem.emissiveIntensity=.55;mats.skin.userData.kor=1}
  const dep=patch(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:D}),U);
  for(const k in mats){const m=new THREE.Mesh(g[k],patch(mats[k],U));m.castShadow=k!=='eye';m.receiveShadow=k==='skin';m.customDepthMaterial=dep;m.frustumCulled=false;G.add(m)}
  if(!riderGeo){setQ(.55);riderMat=new M({vertexColors:true,roughness:.65,side:D});riderGeo=merged(rider({cape:.95,capeDrop:.3}),riderMat).geometry;setQ(1)}
  const R=new THREE.Mesh(riderGeo,riderMat);R.castShadow=true;R.scale.setScalar(1.15);R.position.copy(SEAT);R.visible=false;G.add(R);
  let ph=Math.random()*6,walk=0,tail=Math.random()*9;
- return{G,U,kind,rider:R,golge(v){for(const m of G.children)if(m!==R&&m.material!==mats.eye)m.castShadow=v},jaw:0,look:0,nod:0,flash(c){for(const k of['skin','hard'])mats[k].emissive.set(c||'#000')},
+ return{G,U,kind,rider:R,sil(){for(const k in mats)mats[k].dispose();dep.dispose()},saydam(v){for(const k in mats){const m=mats[k];m.transparent=v<1;m.opacity=v;m.depthWrite=true}},golge(v){for(const m of G.children)if(m!==R&&m.material!==mats.eye)m.castShadow=v},jaw:0,look:0,nod:0,flash(c){for(const k of['skin','hard'])mats[k].emissive.set(c||'#000')},
   // s: {fly 0-1, speed, climb, dash}
   update(dt,s){const L=(u,v,r)=>u.value+=(v-u.value)*Math.min(1,dt*r);L(U.uFold,s.fly?0:1,5);L(U.uFly,s.fly?1:0,5);
    const rate=s.dash?13:s.climb>1?9:s.speed>14?4.2:6.2;ph+=dt*rate;U.uT.value=ph;const amp=s.dash?.6:s.speed>14&&s.climb<=1?.24:.5;L(U.uFlap,.1+Math.sin(ph)*amp,14);

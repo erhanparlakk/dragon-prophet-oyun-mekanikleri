@@ -19,19 +19,22 @@
   <button id="bAtil" class="yuv" aria-label="Atıl"><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 6l6 6-6 6"/></svg><small>Atıl</small></button>
   <button id="bYuk" class="yuv" aria-label="Yüksel"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></svg><small>Yüksel</small></button>
   <button id="bAlc" class="yuv" aria-label="Alçal"><svg viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg><small>Alçal</small></button>
+  <button id="bGuc" class="yuv" aria-label="Özel güç"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4z"/></svg><small>Güç</small></button>
   <button id="bIn" class="yuv" aria-label="Ejderha ini"><svg viewBox="0 0 24 24"><path d="M3 20c0-9 4-15 9-15s9 6 9 15M8 20c0-5 2-8 4-8s4 3 4 8"/></svg><small>İn</small></button>
  </div>
  <div id="yaz"></div><div id="bilgi"></div>
 </div>
 <div id="yk" hidden>
- <div id="yust"><b id="yad"></b><span>Evcilleşme</span><div class="bar"><i id="yev"></i></div><span>Ruh gücü</span><div class="bar"><i id="yruh"></i></div></div>
+ <div id="yust"><b id="yad"></b><span id="yevad">Evcilleşme</span><div class="bar"><i id="yev"></i></div><span>Ruh gücü</span><div class="bar"><i id="yruh"></i></div></div>
  <div id="halka"><svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="100" fill="#0b1020" fill-opacity=".5" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><circle cx="105" cy="105" r="62" fill="none" stroke="#ffd84a" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 6"/><circle id="yes" cx="105" cy="105" r="32" fill="#5dff8b" fill-opacity=".22" stroke="#7dffa0" stroke-width="3"/><g id="sim"><circle r="18" fill="#c8492c" stroke="#fff" stroke-width="3"/><path d="M-10-4q10-8 20 0-3 1-5 6-2-3-5 5-3-8-5-5-2-5-5-6z" fill="#fff"/></g></svg></div>
  <div id="yon"><button data-y="u" aria-label="Yukarı"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button><button data-y="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M20 12H5M12 5l-7 7 7 7"/></svg></button><button data-y="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M4 12h15M12 5l7 7-7 7"/></svg></button><button data-y="d" aria-label="Aşağı"><svg viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button></div>
  <p id="yip">Simgeyi yeşil halkada tut. Ejderha seni savurdukça ters yöne bas.</p>
 </div>
-<div id="in" class="ekran" hidden><div class="kutu"><header><h2>Ejderha ini</h2><div id="malz"></div><button id="inKap" aria-label="Kapat">Kapat</button></header><div id="liste"></div></div></div>
-<div id="dur" class="ekran" hidden><div class="kutu dar"><h2>Duraklatıldı</h2><p>Sol taraf: hareket. Sağdaki boş alan: kamera.<br>Klavye: WASD, Boşluk yüksel, Shift alçal, F alev, E atıl, C yakala, I in.</p><button id="dDev" class="ana">Devam et</button><button id="dSes">Sesi kapat</button><button id="dSil">Baştan başla</button></div></div>
-<div id="son" class="ekran" hidden><div class="kutu dar"><h2>Bölüm tamam</h2><p id="sonT"></p><button id="sDev" class="ana">Adada uçmaya devam et</button></div></div>
-<div id="giris"><div><h1>Kanat ve Kor</h1><p>Adada üç yabani ejderha yaşıyor. Onları evcilleştir, çiftleştir, yavrularını büyüt.</p><button id="basla" class="ana" disabled>Ada hazırlanıyor</button><button id="demo" class="ana iki" disabled>Hızlı demo: dört ejderha açık</button></div></div>
+<div id="in" class="ekran" hidden><div class="kutu"><header><h2 id="inb">Ejderha ini</h2><div id="malz"></div><button id="sek">Ejderha kitabı</button><button id="inKap" aria-label="Kapat">Kapat</button></header><div id="liste"></div></div></div>
+<div id="dur" class="ekran" hidden><div class="kutu dar"><h2>Duraklatıldı</h2><p>Sol taraf: hareket. Sağdaki boş alan: kamera.<br>Klavye: WASD, Boşluk yüksel, Shift alçal, F alev, Q güç, E atıl, C yakala, I in.</p><button id="dDev" class="ana">Devam et</button><b class="alt">Hızlı yolculuk</b><div id="git"></div><div class="yan"><button id="dSes">Sesi kapat</button><button id="dMuz">Müziği kapat</button></div><button id="dSil">Baştan başla</button></div></div>
+<div id="son" class="ekran" hidden><div class="kutu dar"><h2>Kül dindi</h2><p id="sonT"></p><button id="sDev" class="ana">Adada uçmaya devam et</button></div></div>
+<div id="konus" hidden><button id="kdev" aria-label="Devam"><i id="kim"></i><span><b id="kad"></b><span id="ksoz"></span></span></button><button id="kgec">Geç</button></div>
+<div id="bolum" hidden><div><small id="bad"></small><h2 id="bbas"></h2><p id="bsoz"></p><button id="bdev" class="ana">Devam et</button></div></div>
+<div id="giris"><div><h1>Kanat ve Kor</h1><p>Yüz yıldır uyuyan Karakor uyanıyor. Ejderhaları evcilleştir, yavrularını büyüt, onu dindir.</p><button id="basla" class="ana" disabled>Ada hazırlanıyor</button><button id="demo" class="ana iki" disabled>Hızlı demo: bütün ejderhalar açık</button></div></div>
 <script type="module" src="oyun.js"></script>
 </body></html>

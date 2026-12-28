@@ -1,4 +1,4 @@
-"""python3 sahneler.py <1-4> <cikti.png> [genislik] [ornek]"""
+"""python3 sahneler.py <1-5> <cikti.png> [genislik] [ornek]"""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from yont import *
 from scipy.ndimage import gaussian_filter,zoom
 no=int(sys.argv[1]);cik=sys.argv[2];W_=int(sys.argv[3]) if len(sys.argv)>3 else 800;SP=int(sys.argv[4]) if len(sys.argv)>4 else 24;H_=round(W_*9/16)
@@ -48,9 +48,10 @@ def diken(C,rr,M,a,b,adet,boy,kal=.32,ince=.5,yat=.8,up=(0,0,1),sir=0.):
 def mats(ana,koyu,karin,bz,goz,isik=.4,**k): return dict(deri=deri('d',ana,koyu,karin,**k),boynuz=boynuz('b',*bz),dis=dis_mat(),dil=sade('dil','#6b1f22',.3),goz=goz_mat('g',*goz,isik))
 boy2=lambda e,P:[(x,e*y,z) for x,y,z in P]
 sis=None;par=None;ren=(1,1,1);poz=1.
-if no==1:   # Kor Hukumdari
+if no in(1,5):   # Kor Hukumdari, 5: Karakor
     K=dict(plakab=1.05,burun=.98,genis=1.06,dis=16,boynuz=lambda e:[dict(P=boy2(e,[(-.15,.2,.34),(-.6,.33,.58),(-1.2,.42,.66),(-1.75,.36,.98)]),r=.135),dict(P=boy2(e,[(-.3,.33,.16),(-.75,.5,.2),(-1.2,.55,.45)]),r=.085),dict(P=boy2(e,[(-.32,.38,-.08),(-.66,.54,-.12),(-1.,.62,.0)]),r=.06)])
     M=mats('#7d2c1a','#17100f','#a8713f',('#7d6c55','#15100e'),('#ffcf3a','#b03c04'),.7,iri=10.,ince=30.,der=.018,parla=.12)
+    if no==5: K.update(plakab=1.35,dis=18,disb=1.2);M=mats('#2b2224','#070506','#7a2410',('#2c2422','#060505'),('#ff8a1a','#c01c00'),1.6,iri=7.,ince=26.,der=.03,parla=.2)
     o=Sekil();R=frame((1,.18,-.06));b=bas(o,K,R,A(0,0,0),1.,.36)
     C,rr=o.zincir([(-.25,-.02,.0),(-.9,-.2,.05),(-1.9,-.7,-.35),(-3.0,-1.7,-1.0),(-4.1,-3.2,-1.3),(-5.6,-4.6,-2.4)],[.36,.36,.46,.62,.85,1.1],34,.1,(.8,.8,0,0,0));o.zincir([(-.3,-.02,-.25),(-.9,-.18,-.16),(-1.85,-.62,-.62),(-2.95,-1.6,-1.35),(-4.,-3.1,-1.8),(-5.5,-4.5,-3.)],[.27,.28,.37,.5,.7,.9],30,.12,(.3,.1,1,0,0))
     kes=lambda X:.02+.14*np.clip((.15-X[...,0])/.35,0,1);deri_yap(o,M['deri'],[((-1.6,-1.25,-1.6),(1.9,1.1,.9),.0082*HK),((-6.5,-5.8,-4.),(-1.55,.3,.8),.022*HK)],kesk=kes);bas_ek(b,K,M,rng);diken(C,rr,M['boynuz'],.09,1,26,lambda t:.28+.5*t,sir=.9)
@@ -61,7 +62,7 @@ if no==1:   # Kor Hukumdari
         V,F,U=boru([(x,y,h),(x,y,h+.5),(x,y,h+1)],[r*1.05,r*1.5,r*1.6],10,40);ag('bas',V,F,sut)
     isik('AREA',(-3,-3.4,3.),(-.5,0,0),620,(1,.38,.12),2.);isik('AREA',(1.,4.5,3.4),(0,0,0),300,(1,.80,.62),1.6);isik('AREA',(4,1.5,-2.4),(0,0,0),190,(1,.36,.1),2.);isik('AREA',(-2.5,4,1),(-1.5,0,0),90,(.45,.6,1),2.)
     isik('POINT',tuple(b['W'](A(.0,0,-.25))),(0,0,0),34,(1,.3,.05),.08);isik('POINT',tuple(b['W'](A(.55,0,-.2))),(0,0,0),9,(1,.36,.07),.06)
-    kamera((3.05,3.05,-.35),(-.32,-.28,.06),46,3.2,b['W'](A(.4,.3,.1)));sis=(6.,60.,(.10,.022,.006),.6);par=('kor',120)
+    kamera(*(((3.6,1.75,-.75),(-.35,-.2,.12),40) if no==5 else ((3.05,3.05,-.35),(-.32,-.28,.06),46)),3.2,b['W'](A(.4,.3,.1)));sis=(6.,60.,(.10,.022,.006),.6);par=('kor',120)
 if no in(2,3):
     if no==2: # Kadim: agir, dort ayakli, yosunlu
         K=dict(plakab=.75,burun=.86,genis=1.22,yuk=1.12,dis=11,disb=1.15,boynuz=lambda e:[dict(P=boy2(e,[(-.2,.26,.34),(-.6,.55,.42),(-.95,.74,.2),(-.85,.86,-.2),(-.5,.88,-.35)]),r=.17,o=.09),dict(P=boy2(e,[(-.34,.3,.3),(-.8,.36,.42),(-1.15,.42,.36)]),r=.09)])

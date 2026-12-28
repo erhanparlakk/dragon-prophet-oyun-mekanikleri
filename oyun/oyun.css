@@ -40,3 +40,16 @@ h1{font-size:clamp(40px,11vw,68px);line-height:1;margin:0;font-weight:800;text-s
 .iki{display:block;margin:10px 0 0;background:#3d5560!important;font-size:16px!important}#giris button:disabled{opacity:.6}
 .yum{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#5a3423;border-radius:14px;padding:12px}.yum>div{flex:1 1 200px}.yum b{font-size:16px;display:block}.yum small{font-size:13px;font-weight:500;display:block}.yum .bar{height:12px;margin-top:6px}.yum .bar i{background:#ffb45e}
 .yumurta{width:46px;height:60px;flex:none;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 35% 28%,#fff9,#fff0 38%),radial-gradient(circle at 60% 70%,#0006,#0000 60%),var(--r)}.hazir{animation:sallan .5s infinite}@keyframes sallan{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}@media(prefers-reduced-motion:reduce){.hazir{animation:none}}
+
+#bGuc{right:182px;bottom:0;width:60px;height:60px;border-color:var(--r,#fff);background:conic-gradient(#000b var(--d,0deg),#0000 0),#1a1420a8}#bGuc svg{fill:var(--r,#fff);stroke:none;width:58%}#bGuc.soguk svg{opacity:.45}#bIn{right:166px;bottom:92px}
+#konus{position:fixed;inset:auto 0 0;z-index:6;padding:0 14px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center}#kdev{display:flex;gap:14px;align-items:center;text-align:left;width:min(720px,100%);min-height:96px;background:#1d1319ee;border:1px solid #ffffff38;border-radius:18px;padding:14px 74px 14px 14px;font-size:17px;font-weight:600;line-height:1.4}#kdev>span{flex:1}#kad{display:block;font-size:14px}#kad:empty{display:none}
+#kim{flex:none;width:62px;height:62px;border-radius:50%;border:2px solid var(--r);display:grid;place-items:center;overflow:hidden;background:#2c1d26}#kim svg{width:66%;stroke:var(--r);stroke-width:2.4}#kim img{width:100%;height:100%;object-fit:cover}
+#kgec{position:absolute;right:max(24px,calc(50% - 350px));bottom:calc(24px + env(safe-area-inset-bottom));background:#4a2f3c;border-radius:10px;min-height:44px;padding:6px 14px}
+#hud.sus>:not(#bilgi){opacity:0;pointer-events:none}#hud.sus *{pointer-events:none}
+#bolum{position:fixed;inset:0;z-index:8;background:#120a0e center/cover;display:grid;align-items:end;padding:5vh 6vw 7vh}#bolum small{font-size:16px;color:#ffd777}#bolum h2{font-size:clamp(38px,9vw,60px);line-height:1.05;margin:2px 0 6px;text-shadow:0 3px 14px #000}#bolum p{font-size:18px;max-width:30em;margin:0 0 16px;text-shadow:0 1px 6px #000}
+.alt{font-size:14px;margin-top:2px}#git,.yan{display:flex;gap:8px;flex-wrap:wrap}#git button,.yan button{flex:1 1 110px}
+.ej .bar.xp{height:6px;border:0;margin-top:2px}.ej .bar.xp i{background:#ffd34d}.yokk img{filter:grayscale(1) blur(7px) brightness(.55)}.tam{grid-column:1/-1}
+@media(orientation:portrait){#bGuc{right:112px;bottom:158px}#bIn{right:180px;bottom:88px}#kdev{font-size:16px}#tus{width:250px}}
+@media(max-height:430px){#kdev{min-height:80px;font-size:16px}#bolum p{font-size:16px;margin-bottom:12px}}
+@media(orientation:portrait){#hedef{top:206px}.kutu header h2{flex:1}#malz{order:9;flex:1 0 100%}}
+#yaz.g{z-index:3}@media(orientation:portrait){#yaz{top:auto!important;bottom:330px!important;font-size:21px!important}}
