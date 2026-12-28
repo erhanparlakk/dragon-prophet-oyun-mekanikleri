@@ -2,7 +2,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {THREE,V,R,seed,noise,fbm,mix,ss,loft,mesh,horn,dragon,rider,sky,cloud,trees,terrain,waterN} from './lib.js';
+import {THREE,V,R,seed,noise,fbm,mix,ss,loft,mesh,horn,dragon,rider,sky,cloud,trees,terrain,waterN} from './oyun/lib.js';
 const q=new URLSearchParams(location.search),id=q.get('s')||'1';document.body.dataset.s=id;
 const W=innerWidth,H=innerHeight,r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(+(q.get('d')||1));r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;document.getElementById('c').append(r.domElement);
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,W/H,.1,2000);

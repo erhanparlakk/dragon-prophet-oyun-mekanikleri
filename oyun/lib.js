@@ -25,8 +25,10 @@ const WH=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const w=
 export const waterN=normalFrom(WH,N,14);export const rockN=waterN;
 const mix=(a,b,t)=>a+(b-a)*t, ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 export {mix,ss};
+// oyunda daha az ucgen icin kalite carpani (sahnelerde 1)
+let Q=1;export const setQ=q=>{Q=q};const qn=(n,lo)=>Q===1?n:Math.max(lo,Math.round(n*Q));
 // kesitleri egri boyunca birlestir. P:[pos,rx,ryUst,ryAlt]
-export function loft(P,o={}){const {n=60,m=28,up=V(0,1,0),top='#355',side=null,bot='#cba',tex=.55,sq=2,scute=0,pat=0}=o;
+export function loft(P,o={}){let {n=60,m=28,up=V(0,1,0),top='#355',side=null,bot='#cba',tex=.55,sq=2,scute=0,pat=0}=o;n=qn(n,3);m=qn(m,5);
  const cv=new THREE.CatmullRomCurve3(P.map(p=>p[0]),false,'centripetal');
  const T=new THREE.Color(top),S=new THREE.Color(side||top),B=new THREE.Color(bot);
  const K=P.length-1,pos=[],col=[],uv=[],ix=[];let len=0,prev=null;
@@ -52,6 +54,8 @@ export function horn(pts,r,mat,up){return mesh(loft(pts.map((p,i)=>[p,r*Math.max
 
 export function dragon(o){
  const G=new THREE.Group(),P=o.pal;
+ // parca numarasi: 0 govde, 1 kanat, 2 cene, 3-6 bacaklar (oyunda animasyon icin)
+ let part=0;const add0=G.add.bind(G);G.add=(...x)=>{x.forEach(m=>m.userData.part=part);return add0(...x)};
  const skin=new THREE.MeshPhysicalMaterial({vertexColors:true,map:scaleC,normalMap:scaleN,normalScale:new THREE.Vector2(1.1,1.1),roughness:.46,metalness:.12,clearcoat:.25,clearcoatRoughness:.45,side:2});
  const hm=new THREE.MeshStandardMaterial({color:P.horn,roughness:.38,normalMap:waterN,normalScale:new THREE.Vector2(.25,.25)});
  const cl=new THREE.MeshStandardMaterial({color:P.claw||'#1d1a1c',roughness:.3});
@@ -72,7 +76,7 @@ export function dragon(o){
  const hs=o.head||1;H.scale.setScalar(hs);
  const HL={...L,tex:.2};
  H.add(mesh(loft([[V(0,-.02,-.35),.3,.32,.3],[V(0,.05,0),.42,.4,.32],[V(0,.1,.35),.45,.36,.26],[V(0,.05,.7),.33,.27,.2],[V(0,-.03,1.05),.25,.19,.16],[V(0,-.06,1.4),.24,.18,.17],[V(0,-.09,1.62),.17,.14,.13],[V(0,-.12,1.72),.03,.03,.03]],{...HL,n:70,m:36,sq:2.35,bot:P.side}),skin));
- const J=new THREE.Group();J.position.set(0,-.17,.12);J.rotation.x=o.jaw??.15;H.add(J);
+ const J=new THREE.Group();J.position.set(0,-.17,.12);J.rotation.x=o.jaw??.15;J.userData.part=2;H.add(J);
  J.add(mesh(loft([[V(0,.02,-.25),.2,.16,.2],[V(0,-.05,.1),.34,.12,.2],[V(0,-.08,.5),.25,.08,.14],[V(0,-.07,.95),.19,.06,.11],[V(0,-.04,1.3),.16,.06,.1],[V(0,-.02,1.45),.03,.02,.03]],{...HL,n:50,m:28,top:'#6b2026',side:P.side}),skin));
  const tg=new THREE.MeshPhysicalMaterial({color:'#a8323c',roughness:.3,clearcoat:.8});
  J.add(mesh(loft([[V(0,.02,0),.12,.05],[V(0,.04,.5),.12,.045],[V(0,.1,.9),.09,.035],[V(0,.12,1.15),.01,.01]],{n:24,m:12,top:'#fff',bot:'#fff'}),tg));
@@ -84,7 +88,7 @@ export function dragon(o){
   const eye=new THREE.Group();eye.position.set(e*.375,.2,.5);eye.rotation.y=e*1.12;eye.rotation.x=-.12;
   const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,6,64,64,60);gr.addColorStop(0,'#fff6b0');gr.addColorStop(.5,P.eye);gr.addColorStop(1,'#200');g.fillStyle=gr;g.fillRect(0,0,128,128);g.fillStyle='#050203';g.beginPath();g.ellipse(64,64,8,46,0,0,7);g.fill();
   const et=new THREE.CanvasTexture(c);et.colorSpace=THREE.SRGBColorSpace;
-  if(o.face)eye.scale.setScalar(o.face);const disc=new THREE.SphereGeometry(.105,32,24,0,Math.PI,0,Math.PI);const em=new THREE.MeshPhysicalMaterial({map:et,emissiveMap:et,emissive:'#fff',emissiveIntensity:.75,roughness:.08,clearcoat:1});eye.add(new THREE.Mesh(disc,em));H.add(eye);
+  if(o.face)eye.scale.setScalar(o.face);const disc=new THREE.SphereGeometry(.105,qn(32,12),qn(24,10),0,Math.PI,0,Math.PI);const em=new THREE.MeshPhysicalMaterial({map:et,emissiveMap:et,emissive:'#fff',emissiveIntensity:.75,roughness:.08,clearcoat:1});eye.add(new THREE.Mesh(disc,em));H.add(eye);
   // kas cikintisi, elmacik, burun
   H.add(mesh(loft([[V(e*.2,.36,.02),.09,.08],[V(e*.36,.38,.3),.11,.08],[V(e*.4,.315,.55),.085,.06],[V(e*.27,.2,.85),.03,.03]],{...HL,n:26,m:14,bot:P.top}),skin));
   H.add(mesh(loft([[V(e*.3,-.02,.02),.1,.12],[V(e*.41,.05,.3),.08,.09],[V(e*.36,.06,.62),.055,.06],[V(e*.25,.03,.95),.02,.02]],{...HL,n:26,m:14,bot:P.side}),skin));
@@ -99,13 +103,13 @@ export function dragon(o){
  }
  if(!o.face)for(let i=0;i<4;i++)H.add(horn([V(0,.24-.045*i,.8+.17*i),V(0,.36-.05*i,.76+.17*i),V(0,.42-.055*i,.66+.17*i)],.045,hm,V(1,0,0)));
  // kanatlar
- const wing=(e,w)=>{const S=w.S,E=w.E,W=w.W,T=w.T,B=w.B;const fx=p=>V(e*p.x,p.y,p.z);
+ const wing=(e,w)=>{part=1;const S=w.S,E=w.E,W=w.W,T=w.T,B=w.B;const fx=p=>V(e*p.x,p.y,p.z);
   const arm=[[S,.3,.34],[S.clone().lerp(E,.5),.24,.27],[E,.16,.18],[E.clone().lerp(W,.5),.14,.15],[W,.12]];G.add(mesh(loft(arm.map(a=>[fx(a[0]),...a.slice(1)]),{...L,bot:P.side,n:40,m:20,tex:.3,up:V(0,1,.2)}),skin));
   const F=T.map((t,i)=>{const d=t.clone().sub(W);const k=W.clone().addScaledVector(d,.45).add(V(0,d.length()*(w.arch??.09),0));return new THREE.QuadraticBezierCurve3(W,k,t)});
   F.forEach((f,i)=>{const p=[0,.25,.5,.75,1].map((t,q)=>[fx(f.getPoint(t)),[.1,.075,.06,.045,.015][q]]);G.add(mesh(loft(p,{...L,bot:P.side,n:36,m:12,tex:.2,up:V(0,.3,1)}),skin))});
   G.add(horn([fx(W),fx(W.clone().add(V(.05,.3,.2))),fx(W.clone().add(V(-.05,.5,.5)))],.09,hm));
   const cm=new THREE.Color(P.mem),cd=new THREE.Color(P.memD);
-  const patch=(fn)=>{const a=30,b=40,pos=[],col=[],uv=[],ix=[];for(let i=0;i<=a;i++)for(let j=0;j<=b;j++){const u=i/a,v=j/b,p=fx(fn(u,v));pos.push(p.x,p.y,p.z);const edge=Math.min(u,1-u)*2;const vein=Math.abs(fbm(u*5+v*2,v*9+u*3,4)-.47);const q=cd.clone().lerp(cm,ss(0,.7,edge)*.75+.25*v).multiplyScalar(.62+.38*ss(0,.05,vein));col.push(q.r,q.g,q.b);uv.push(u*1.5,v*2.5)}
+  const patch=(fn)=>{const a=qn(30,6),b=qn(40,8),pos=[],col=[],uv=[],ix=[];for(let i=0;i<=a;i++)for(let j=0;j<=b;j++){const u=i/a,v=j/b,p=fx(fn(u,v));pos.push(p.x,p.y,p.z);const edge=Math.min(u,1-u)*2;const vein=Math.abs(fbm(u*5+v*2,v*9+u*3,4)-.47);const q=cd.clone().lerp(cm,ss(0,.7,edge)*.75+.25*v).multiplyScalar(.62+.38*ss(0,.05,vein));col.push(q.r,q.g,q.b);uv.push(u*1.5,v*2.5)}
    for(let i=0;i<a;i++)for(let j=0;j<b;j++){const k=i*(b+1)+j;ix.push(k,k+1,k+b+1,k+1,k+b+2,k+b+1)}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();G.add(mesh(g,mem))};
   const bl=w.billow??.35;
@@ -115,7 +119,7 @@ export function dragon(o){
  };
  if(o.wingL)wing(1,o.wingL);if(o.wingR)wing(-1,o.wingR);
  // bacaklar
- for(const l of o.legs||[]){const [h,k,a,f]=l.p;const z=l.s||1;const fr=l.fwd||V(0,0,1);
+ let li=0;for(const l of o.legs||[]){part=3+li++;const [h,k,a,f]=l.p;const z=l.s||1;const fr=l.fwd||V(0,0,1);
   G.add(mesh(loft([[h,.34*z,.5*z],[h.clone().lerp(k,.5),.29*z,.4*z],[k,.17*z,.2*z],[k.clone().lerp(a,.55),.13*z,.16*z],[a,.12*z,.13*z],[f,.15*z,.12*z]],{...L,bot:P.side,n:60,m:24,tex:.3,up:fr.clone().add(V(0,.02,0))}),skin));
   const sd=V().crossVectors(V(0,1,0),fr).normalize();
   for(const q of[-1,-.33,.33,1]){const d=fr.clone().addScaledVector(sd,q*.55).normalize();const curl=l.curl||0;const b=f.clone(),c1=b.clone().addScaledVector(d,.25*z).add(V(0,(.08-curl*.1)*z,0)),c2=b.clone().addScaledVector(d,.45*z).add(V(0,(-.04-curl*.3)*z,0));
@@ -151,7 +155,7 @@ export function sky(sc,o){const m=new THREE.ShaderMaterial({side:1,depthWrite:fa
 let CT;export function cloudTex(){if(CT)return CT;const n=256,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n-.5,v=y/n-.5,r=Math.hypot(u,v*1.35)*2;const f=fbm(x/38,y/38,6);const a=ss(.0,.45,f*1.25-r*.72-.02);const l=ss(-.45,.4,-v+(f-.5)*.8);im.data.set([mix(168,255,l),mix(178,250,l),mix(205,244,l),a*255],(y*n+x)*4)}g.putImageData(im,0,0);CT=new THREE.CanvasTexture(c);CT.colorSpace=THREE.SRGBColorSpace;return CT}
 export function cloud(sc,p,size,n,op=.8,tint='#fff'){for(let i=0;i<n;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex(),transparent:true,opacity:op*(.6+.4*R()),depthWrite:false,color:tint,rotation:(R()-.5)*.6}));const z=size*(.5+R()*.8);s.scale.set(z*1.7,z,1);s.position.set(p.x+(R()-.5)*size*2.6,p.y+(R()-.5)*size*.35,p.z+(R()-.5)*size);sc.add(s)}}
 export function trees(sc,list,o={}){ // [x,y,z,s]
- const g=[];for(let k=0;k<3;k++){const c=new THREE.ConeGeometry(1-.24*k,1.5,9,3);c.translate(0,1.25+k*.8,0);g.push(c)}
+ const g=[];for(let k=0;k<3;k++){const c=new THREE.ConeGeometry(1-.24*k,1.5,o.az?7:9,o.az?1:3);c.translate(0,1.25+k*.8,0);g.push(c)}
  const fol=new THREE.MeshStandardMaterial({color:'#fff',roughness:.9,flatShading:true}),tr=new THREE.MeshStandardMaterial({color:'#5a4030',roughness:1});
  const q=new THREE.Object3D();
  g.forEach(c=>{const p=c.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=.8+.45*noise(x*5+20,z*5+y*4);p.setXYZ(i,x*n,y,z*n)}c.computeVertexNormals();const I=new THREE.InstancedMesh(c,fol,list.length);I.castShadow=I.receiveShadow=true;list.forEach((t,i)=>{q.position.set(t[0],t[1],t[2]);q.scale.setScalar(t[3]);q.rotation.y=i*2.4;q.updateMatrix();I.setMatrixAt(i,q.matrix);I.setColorAt(i,new THREE.Color(o.a||'#2f5a34').lerp(new THREE.Color(o.b||'#6f8f3a'),noise(t[0]*.7,t[2]*.7)*.9))});sc.add(I)});

@@ -1,0 +1,10 @@
+// Dosyasiz, uretilen sesler
+let A,out,nb;export let sessiz=false;
+export function basla(){if(A){A.resume?.();return}try{A=new (window.AudioContext||window.webkitAudioContext)();out=A.createGain();out.gain.value=sessiz?0:.5;out.connect(A.destination);nb=A.createBuffer(1,A.sampleRate,A.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const w=A.createBufferSource();w.buffer=nb;w.loop=true;const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=380;const g=A.createGain();g.gain.value=.05;w.connect(f).connect(g).connect(out);w.start()}catch(e){A=null}}
+export function sustur(v){sessiz=v;if(out)out.gain.value=v?0:.5}
+export const duraklat=v=>{try{v?A?.suspend():A?.resume()}catch(e){}};
+function env(g,t,a,v,d){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function hisir(f0,f1,v,d,a=.01,q=1){if(!A)return;const t=A.currentTime,s=A.createBufferSource();s.buffer=nb;s.loop=true;const f=A.createBiquadFilter();f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);const g=A.createGain();env(g,t,a,v,d);s.connect(f).connect(g).connect(out);s.start(t,Math.random()*.5);s.stop(t+d+a+.05)}
+function ton(f0,f1,v,d,tip='sine',w=0){if(!A)return;const t=A.currentTime+w,o=A.createOscillator();o.type=tip;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);const g=A.createGain();env(g,t,.01,v,d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+export const ses={kanat(){hisir(260,120,.16,.22,.05,.7)},alev(){hisir(900,240,.5,.35,.01,.6);ton(180,60,.25,.25,'triangle')},isabet(){hisir(500,90,.7,.25);ton(130,45,.5,.25)},hasar(){ton(220,70,.4,.3,'sawtooth')},atil(){hisir(400,1600,.4,.35,.04,.8)},kukre(){ton(150,62,.4,.9,'sawtooth');ton(97,48,.35,1,'square');hisir(420,160,.5,.9,.08,.8)},halka(i=0){[0,4,7].forEach((n,k)=>ton(520*2**((n+i*2)/12),520*2**((n+i*2)/12),.18,.35,'sine',k*.06))},zafer(){[0,4,7,12,16].forEach((n,k)=>ton(392*2**(n/12),392*2**(n/12),.25,.5,'triangle',k*.11))},tik(){ton(660,520,.12,.07)},dus(){ton(300,60,.35,.7,'triangle')}};
