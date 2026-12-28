@@ -1,0 +1,7 @@
+body{margin:0;overflow:hidden;background:#000;font-family:"DejaVu Sans","Noto Sans",sans-serif;color:#fff}#c{position:fixed;inset:0}#hud{position:fixed;inset:0;font-size:12px;text-shadow:0 1px 3px #000a}
+#hud>*,.abs{position:absolute}.p{background:#12182acc;border:1px solid #ffffff2e;border-radius:12px}
+.face{width:48px;height:48px;border-radius:50%;border:2px solid #f3c25a;background:radial-gradient(circle at 50% 35%,#e0a87e 0 26%,#7d2230 27% 60%,#2b1a22 61%)}
+.bar{height:9px;border-radius:5px;background:#0009;overflow:hidden;border:1px solid #fff3}.bar i{display:block;height:100%}
+.btn{position:absolute;border-radius:50%;background:#101828b0;border:2px solid #ffffff66;display:grid;place-items:center;text-align:center;font-weight:700}.btn small{position:absolute;bottom:-17px;font-size:10px;font-weight:600;white-space:nowrap}
+.btn svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+b.g{color:#ffd777}

@@ -1,0 +1,22 @@
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {THREE,V,R,seed,noise,fbm,mix,ss,loft,mesh,horn,dragon,rider,sky,cloud,trees,terrain,waterN} from './lib.js';
+const q=new URLSearchParams(location.search),id=q.get('s')||'1';document.body.dataset.s=id;
+const W=innerWidth,H=innerHeight,r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(+(q.get('d')||1));r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;document.getElementById('c').append(r.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,W/H,.1,2000);
+const C=x=>new THREE.Color(x);
+function light(o){const S=sky(sc,o);const pm=new THREE.PMREMGenerator(r),es=new THREE.Scene();es.add(S.clone());sc.environment=pm.fromScene(es,0,.1,2000).texture;sc.environmentIntensity=o.env??.7;
+ const d=new THREE.DirectionalLight(o.sunL,o.si);d.position.copy(o.lpos||o.sun).normalize().multiplyScalar(60).add(o.tgt||V(0,0,0));d.target.position.copy(o.tgt||V(0,0,0));d.castShadow=true;d.shadow.mapSize.set(4096,4096);const b=o.box||14;Object.assign(d.shadow.camera,{left:-b,right:b,top:b,bottom:-b,far:160});d.shadow.bias=-.0004;d.shadow.normalBias=.03;sc.add(d,d.target);
+ sc.add(new THREE.HemisphereLight(o.hs,o.hg,o.hi));sc.fog=new THREE.FogExp2(o.fog,o.fd)}
+const point=(p,c,i,d=20)=>{const l=new THREE.PointLight(c,i,d);l.position.copy(p);sc.add(l)};
+const RED={top:'#5a141a',side:'#a02a22',bot:'#e0b070',horn:'#cdb48a',mem:'#d8552a',memD:'#5a1518',eye:'#ffb300'};
+const BLUE={top:'#123f63',side:'#1f6f8f',bot:'#cfe6dc',horn:'#c7dbe4',mem:'#36a7b5',memD:'#0f3550',eye:'#8dff6a'};
+const GREEN={top:'#1c3018',side:'#557a2c',bot:'#d8cf92',horn:'#6b5136',mem:'#a3a83c',memD:'#33441a',eye:'#ffcf30'};
+const DARK={top:'#0e0c16',side:'#35304f',bot:'#8d82a8',horn:'#ddd6ef',mem:'#7a3fae',memD:'#1a1230',eye:'#d86bff'};
+let bloom=.25;
+window.LIB={THREE,V,R,seed,noise,fbm,mix,ss,loft,mesh,horn,dragon,rider,cloud,trees,terrain,waterN,sc,cam,light,point,C,RED,BLUE,GREEN,DARK};
+bloom=(await import(`./s${id}.js`)).default(window.LIB)??bloom;
+const cp=new EffectComposer(r,new THREE.WebGLRenderTarget(W*r.getPixelRatio(),H*r.getPixelRatio(),{type:THREE.HalfFloatType,samples:4}));cp.addPass(new RenderPass(sc,cam));cp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),bloom,.6,.92));cp.addPass(new OutputPass());cp.render();
+window.done=true;
