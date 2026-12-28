@@ -1,4 +1,4 @@
-// Ejderha turleri. Modeller yontma/oyunmodel.py ile uretilir (model/<tur>.bin + dokular),
+// Ejderha turleri. Modeller yontma/oyunmodel.py ile uretilir (model/<tur>.json + dokular),
 // canlandirma golgelendiricide yapilir: kanat, cene, bacak, kuyruk
 import {THREE,V,rider,setQ} from './lib.js';
 

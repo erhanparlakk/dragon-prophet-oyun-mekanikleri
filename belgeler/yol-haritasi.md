@@ -9,6 +9,6 @@ Yarım kalırsa işaretsiz ilk maddeden sürdürülür.
 - [x] Düşmanlar: kül kuzgunu, kül dikiti; boss: Zincirli Taşsırt ve Karakor
 - [x] Hikâye: dört bölüm, konuşmalar, bölüm kartları, son
 - [x] Sandıklar, müzik, eski kaydı yeni bölümlere taşıma
-- [ ] Testler, telefon ekranı, README, yayın
+- [x] Testler, telefon ekranı, README, yayın
 
 Ev ve ada savaşı kapsam dışı, sonraya bırakıldı.

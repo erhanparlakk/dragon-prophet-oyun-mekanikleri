@@ -6,7 +6,7 @@ Oyun `oyun/` klasöründe. Dört bölümlük bir hikâyesi, üç bölgesi ve on 
 
 ## Ejderha türleri
 
-Alaz, Yosunboynuz, Mercansırt, Fırtına Taçlı, Kumgezer, Gecepençe, Kırağı, Taşsırt ve Karakor adalarda; melezler çiftleştirmede. Dördünün film ölçeğinde çizimi:
+Alaz, Yosunboynuz, Mercansırt, Fırtına Taçlı, Kumgezer, Gecepençe, Kırağı, Taşsırt ve Karakor adalarda; melezler çiftleştirmede. Beşinin film ölçeğinde çizimi:
 
 | Tür | Görsel |
 |---|---|
@@ -14,6 +14,7 @@ Alaz, Yosunboynuz, Mercansırt, Fırtına Taçlı, Kumgezer, Gecepençe, Kırağ
 | Yosunboynuz | ![Yosunboynuz](gorseller/tur-2-kadim.jpg) |
 | Gecepençe | ![Gecepençe](gorseller/tur-3-gecepence.jpg) |
 | Fırtına Taçlı | ![Fırtına Taçlı](gorseller/tur-4-firtina-tacli.jpg) |
+| Karakor | ![Karakor](gorseller/tur-5-karakor.jpg) |
 
 ## İlk tanıtım sahneleri
 

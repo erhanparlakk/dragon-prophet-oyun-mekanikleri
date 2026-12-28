@@ -320,7 +320,7 @@ function kamera(dt,t){let h,u,yy,yaw,pit;if(mod==='giris'){yaw=t*.09+2.4;pit=.12
  else if(Y){yaw=t*.25;pit=.16;u=(cam.aspect<1?21:17)*(Y.w.kb?1.9:1);h=v1.copy(Y.w.p);h.y+=cam.aspect<1?.2:2.2;if(cam.aspect>=1){h.x-=Math.cos(yaw)*4.2;h.z+=Math.sin(yaw)*4.2}}
  else if(mod==='konus'){yaw=kx+Math.sin(t*.12)*.25;pit=.16;u=13;h=v1.copy(P.p).add(V(0,3.4,0))}
  else{yaw=kx;pit=ky;const d=ss(0,1,P.kd||0),yn=cam.aspect<1?0:-6.2*d;u=(P.fly?17.5:15)+(P.dash>0?3:0)+d*5.5;h=v1.copy(P.p).add(V(Math.cos(yaw)*yn,(cam.aspect<1?3.2:4.2)+d*(cam.aspect<1?6.5:3.2),-Math.sin(yaw)*yn))}
- v2.set(h.x-Math.sin(yaw)*Math.cos(pit)*u,h.y+Math.sin(pit)*u,h.z-Math.cos(yaw)*Math.cos(pit)*u);const g=ground(v2.x,v2.z)+1.4;if(v2.y<g)v2.y=g;const k=ilk?1:Math.min(1,dt*8);ilk=false;kp.lerp(v2,k);kh.lerp(h,ilk?1:Math.min(1,dt*12));if(kp.y<ground(kp.x,kp.z)+1)kp.y=ground(kp.x,kp.z)+1;cam.position.copy(kp);cam.lookAt(kh)}
+ v2.set(h.x-Math.sin(yaw)*Math.cos(pit)*u,h.y+Math.sin(pit)*u,h.z-Math.cos(yaw)*Math.cos(pit)*u);const g=ground(v2.x,v2.z)+1.4;if(v2.y<g)v2.y=g;for(const f of[.35,.6,.85]){const n=ground(h.x+(v2.x-h.x)*f,h.z+(v2.z-h.z)*f)+1.6,q=h.y+(n-h.y)/f;if(q>v2.y)v2.y=Math.min(q,v2.y+16)}const k=ilk?1:Math.min(1,dt*8);ilk=false;kp.lerp(v2,k);kh.lerp(h,ilk?1:Math.min(1,dt*12));if(kp.y<ground(kp.x,kp.z)+1)kp.y=ground(kp.x,kp.z)+1;cam.position.copy(kp);cam.lookAt(kh)}
 
 
 const hc=$('hc').getContext('2d');let hudT=0,listT=0;
