@@ -1,7 +1,7 @@
 // Oyunu bastan sona oynayan otomatik deneme: node test-oyun.js [cikti klasoru]
 const {chromium}=require('playwright');const dir=process.argv[2]||'onizleme';
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let hata=0;
- const ac=async(w,h)=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,hasTouch:true,isMobile:true});const p=await c.newPage();p.on('console',m=>m.type()==='error'&&(hata++,console.log('KONSOL',m.text().slice(0,900))));p.on('pageerror',e=>{hata++;console.log('HATA',e.stack);process.exit(1)});await p.goto('http://localhost:8123/oyun/');await p.waitForFunction('window.__oyun',null,{timeout:25000});return p};
+ const ac=async(w,h)=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,hasTouch:true,isMobile:true});const p=await c.newPage();p.on('console',m=>m.type()==='error'&&(hata++,console.log('KONSOL',m.text().slice(0,900))));p.on('pageerror',e=>{hata++;console.log('HATA',e.stack);process.exit(1)});await p.goto('http://localhost:8123/oyun/');await p.waitForFunction('window.__oyun',null,{timeout:45000});return p};
  const cek=(p,n)=>p.screenshot({path:`${dir}/${n}.png`,timeout:25000});
  const dik=(async()=>{const p=await ac(390,800);await p.tap('#basla');await p.waitForTimeout(1500);await cek(p,'dik')})();
  const p=await ac(844,390);await cek(p,'giris');await p.tap('#basla');await p.waitForTimeout(800);await cek(p,'baslangic');
@@ -19,5 +19,7 @@ const {chromium}=require('playwright');const dir=process.argv[2]||'onizleme';
   if(i===0){await p.tap('#bIn');await p.tap('[data-a=is]');await cek(p,'in');console.log('gorev sonrasi',await p.evaluate(()=>__oyun.K.g));await p.tap('#inKap')}
   if(i<2){await p.tap('#bIn');const id=await p.evaluate(i=>{const e=__oyun.K.ej[i+1];delete e.is;return e.id},i);await p.evaluate(()=>document.querySelector('#inKap').click());await p.tap('#bIn');await p.tap(`[data-a=bin][data-i="${id}"]`);await p.tap('#inKap')}
  }
- await p.waitForTimeout(3000);console.log('son ekrani',await p.isVisible('#son'));await cek(p,'son');
+ // yumurta ekranlari test-ciftlesme.js'de; burada gorevi ayni kurallarla bitir
+ await p.evaluate(()=>{const o=__oyun,q=s=>document.querySelector(s);o.K.mal.et=20;for(const e of o.K.ej)delete e.is;q('#bIn').click();q('[data-y=sec]').click();for(let i=0;i<2;i++)q('[data-y^=e]:not([disabled])').click();o.K.yum.bit=Date.now()-1;q('#inKap').click();q('#bIn').click();q('[data-y=kir]').click()});console.log('gorev',await p.evaluate(()=>__oyun.K.g));
+ await p.waitForTimeout(3000);const sn=await p.isVisible('#son');if(!sn)hata++;console.log('son ekrani',sn);await cek(p,'son');
  await dik;await b.close();console.log('hata sayisi',hata)})().catch(e=>{console.log('COKTU',e.message);process.exit(1)});

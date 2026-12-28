@@ -1,11 +1,12 @@
 import {THREE,V,ss} from './lib.js';
-import {TIP,TUR,makeDragon} from './ejderha.js';
+import {TIP,TUR,RENK,makeDragon,yukle} from './ejderha.js';
 import {build,height,ground,IN,YER,CZ} from './dunya.js';
 import {ses,basla as sesBasla,sustur,duraklat} from './ses.js';
 const $=i=>document.getElementById(i),cl=(x,a,b)=>Math.min(b,Math.max(a,x)),rnd=(a,b)=>a+Math.random()*(b-a);
 const ang=a=>{a=(a+Math.PI)%(2*Math.PI);return a<0?a+Math.PI:a-Math.PI};
 await new Promise(r=>setTimeout(r,60)); // once giris yazisi gorunsun
 
+try{await yukle(p=>{$('basla').textContent=`Ejderhalar geliyor %${Math.round(p*100)}`})}catch(e){$('basla').textContent='Ejderhalar yüklenemedi, sayfayı yenile';throw e}
 // ---------- cizim ----------
 const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.3,1700);
@@ -13,11 +14,11 @@ let dpr=Math.min(devicePixelRatio||1,1.75);
 const D=build(sc,ren);
 // tur resimleri
 const resim={};{ren.setPixelRatio(1);ren.setSize(240,240,false);const s2=new THREE.Scene();s2.environment=sc.environment;s2.background=new THREE.Color('#8fb6c8');const l=new THREE.DirectionalLight('#fff0d8',3);l.position.set(3,5,6);s2.add(l,new THREE.HemisphereLight('#dff','#776',1.5));const c2=new THREE.PerspectiveCamera(32,1,.1,60);
- for(const k in TUR){const m=makeDragon(k);m.U.uFold.value=1;s2.add(m.G);m.G.rotation.y=.62;c2.position.set(.9,4.6,12);c2.lookAt(1.5,3.35,1.4);ren.render(s2,c2);resim[k]=$('c').toDataURL('image/jpeg',.8);s2.remove(m.G)}}
+ const cek=(k,rk)=>{const m=makeDragon(k,rk);m.U.uFold.value=1;s2.add(m.G);m.G.rotation.y=.75;c2.position.set(.9,4.7,12);c2.lookAt(1.9,3.3,1.4);ren.render(s2,c2);const u=$('c').toDataURL('image/jpeg',.82);s2.remove(m.G);return u};for(const k in TUR)for(const rk of['',...Object.keys(RENK)])resim[k+rk]=cek(k,rk)}
 function boyut(){ren.setPixelRatio(dpr);ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?68:52;cam.updateProjectionMatrix()}addEventListener('resize',boyut);boyut();
 
 // ---------- kayit ----------
-const KEY='kanat-ve-kor-1',OZ={cevik:'Çevik: +%12 hız',guclu:'Güçlü: +%15 hasar',dayanikli:'Dayanıklı: +%20 can',nefes:'Derin nefes: uçuş gücü hızlı dolar',toplayici:'Toplayıcı: +%50 malzeme'};
+let KEY='kanat-ve-kor-1';const DEMO='kanat-ve-kor-demo-1',yetiskin=e=>e.lv>=3,boyu=e=>e.dog?Math.min(1,.42+.17*e.lv):1,OZ={cevik:'Çevik: +%12 hız',guclu:'Güçlü: +%15 hasar',dayanikli:'Dayanıklı: +%20 can',nefes:'Derin nefes: uçuş gücü hızlı dolar',toplayici:'Toplayıcı: +%50 malzeme'};
 const YENI=()=>({g:0,h:0,ej:[{id:1,tur:'alaz',lv:5,oz:'nefes'}],bin:1,mal:{odun:0,cevher:0,et:0},no:2,ses:1,ruh:2000});
 let K=YENI();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ej)&&s.ej.length&&s.ej.every(e=>TUR[e.tur]))K={...K,...s}}catch(e){}
 const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(K))}catch(e){}};
@@ -37,9 +38,14 @@ function at(from,dir,hiz,hasar,tip,hedef,dost){mer.push({s:topuz(TIP[tip].renk),
 
 // ---------- oyuncu ve yabaniler ----------
 const P={p:V(IN.x,0,IN.z+8),h:Math.PI,v:V(0,0,0),fly:false,can:100,guc:100,dash:0,dcd:0,ates:0,dok:0,m:null,roll:0,pitch:0,son:9};
-let ben=null;function modelTak(tam=true){const e=binek();if(ben)sc.remove(ben.G);ben=makeDragon(e.tur);ben.rider.visible=true;sc.add(ben.G);P.st=stat(e);if(tam)P.can=P.st.can;P.can=Math.min(P.can,P.st.can);$('yuz').src=resim[e.tur];$('ad').textContent=`${TUR[e.tur].ad} Sv. ${e.lv}`}
+let ben=null;function modelTak(tam=true){const e=binek();if(ben)sc.remove(ben.G);ben=makeDragon(e.tur,e.rk);ben.G.scale.setScalar(boyu(e));ben.rider.visible=true;sc.add(ben.G);P.st=stat(e);if(tam)P.can=P.st.can;P.can=Math.min(P.can,P.st.can);$('yuz').src=resim[e.tur+(e.rk||'')];$('ad').textContent=`${TUR[e.tur].ad} Sv. ${e.lv}`}
 const YB=[{tur:'yosun',lv:5,can:230,h:10,ara:2.1,gor:0},{tur:'firtina',lv:8,can:350,h:14,ara:1.8,gor:0,uc:15},{tur:'gece',lv:11,can:480,h:18,ara:1.5,gor:46,uc:13}].map(o=>{const y=YER[o.tur],m=makeDragon(o.tur);sc.add(m.G);return{...o,m,ev:V(y.x,0,y.z),p:V(y.x,0,y.z),hd:0,max:o.can,kiz:false,at:2,sars:0,aci:rnd(0,6),yok:0,bas:0,roll:0,hazir:0}});
 for(const w of YB)w.p.y=ground(w.p.x,w.p.z)+(w.uc||0);
+
+// en genc yavru pesinden ucar
+const yv={m:null,e:null,p:V(0,0,0),v:V(0,0,0),h:0};
+function yavruTak(){const e=[...K.ej].reverse().find(e=>e.dog&&!yetiskin(e)&&e.id!==K.bin);if(yv.m)sc.remove(yv.m.G);yv.m=null;yv.e=e;if(!e)return;yv.m=makeDragon(e.tur,e.rk);yv.m.G.scale.setScalar(boyu(e)*.62);sc.add(yv.m.G);yv.p.copy(P.p).add(V(Math.cos(P.h)*7,1,-Math.sin(P.h)*7));yv.h=P.h}
+function yavru(dt,t){if(!yv.m)return;const yan=V(Math.cos(P.h)*7.5,P.fly?1.2:0,-Math.sin(P.h)*7.5).add(P.p);yan.x-=Math.sin(P.h)*1.5;yan.z-=Math.cos(P.h)*1.5;yan.y+=P.fly?Math.sin(t*1.7)*1.3:0;const d=yan.clone().sub(yv.p),l=d.length();if(l>140)yv.p.copy(yan);yv.v.lerp(d.multiplyScalar(Math.min(2.2,44/(l||1))),Math.min(1,dt*3));yv.p.addScaledVector(yv.v,dt);const g=ground(yv.p.x,yv.p.z);if(yv.p.y<g)yv.p.y=g;const uc=yv.p.y-g>1.3||l>16,sp=Math.hypot(yv.v.x,yv.v.z);if(!uc)yv.p.y+=(g-yv.p.y)*Math.min(1,dt*5);yv.h+=ang((sp>1.5?Math.atan2(yv.v.x,yv.v.z):P.h)-yv.h)*Math.min(1,dt*5);yv.m.G.position.copy(yv.p);yv.m.G.rotation.set(0,yv.h,0);if(Math.random()<dt*.12)yv.m.jaw=.6;yv.m.update(dt,{fly:uc,speed:sp,climb:uc?2:0})}
 
 // halkalar
 const HL=[[-15,30,40],[45,36,-5],[98,44,-60],[40,62,-150],[-60,52,-125]].map(a=>V(a[0],Math.max(a[1],height(a[0],a[2])+13),a[2]));
@@ -53,9 +59,10 @@ const GOREV=[
  {t:()=>'İni aç, bir ejderhayı malzeme toplamaya gönder',p:()=>null,ip:'İn düğmesi sağ altta.'},
  {t:()=>'Kayalıktaki Fırtına Taçlı\'yı yakala',p:()=>YB[1].p,tur:'firtina',ip:'Doğa ejderhası Fırtına\'ya fazla hasar verir.'},
  {t:()=>'Karanlık adadaki Gecepençe\'yi yakala',p:()=>YB[2].p,tur:'gece',ip:'Seni görünce saldırır. Atıl düğmesiyle kaç.'},
+ {t:()=>'İki ejderhanı çiftleştir',p:()=>null,ip:'İn düğmesine bas, Çiftleştir\'i seç, yumurtayı bekle.'},
  {t:()=>'Bölüm tamam. Adada serbestçe uç',p:()=>null}];
 function gorevYaz(){const g=GOREV[K.g];$('gtxt').textContent=g.t();hms.forEach((m,i)=>m.visible=K.g===0&&i>=K.h&&i<K.h+2);hms.forEach((m,i)=>m.scale.setScalar(i===K.h?1:.7))}
-function gorevIleri(){K.g++;kaydet();gorevYaz();ses.zafer();if(K.g===5){$('sonT').textContent=`${K.ej.length} ejderhan var. Bu, oyunun ilk denemesi. Kontrolleri, dövüşü ve yakalamayı nasıl bulduğunu bana yaz.`;setTimeout(()=>ac('son'),2600)}else{const g=GOREV[K.g];setTimeout(()=>yaz(g.t(),4),2300)}}
+function gorevIleri(){K.g++;kaydet();gorevYaz();ses.zafer();if(K.g===6){$('sonT').textContent=`${K.ej.length} ejderhan var. Yavrunu güçlendir, Sv. 3 olunca sırtına bin. Farklı türleri çiftleştirip yeni renkler de deneyebilirsin.`;const bekle=()=>mod==='oyun'?ac('son'):setTimeout(bekle,700);setTimeout(bekle,2600)}else{const g=GOREV[K.g];setTimeout(()=>yaz(g.t(),4),2300)}}
 let yt;function yaz(s,t=2.2){$('yaz').textContent=s;$('yaz').classList.add('g');clearTimeout(yt);yt=setTimeout(()=>$('yaz').classList.remove('g'),t*1000)}
 const _p=V(0,0,0);function ekran(p){_p.copy(p).project(cam);return{x:(_p.x*.5+.5)*innerWidth,y:(-_p.y*.5+.5)*innerHeight,on:_p.z<1}}
 function rakam(p,s,c){const e=ekran(p);if(!e.on)return;const x=document.createElement('span');x.textContent=s;x.style.cssText=`left:${e.x+rnd(-20,20)}px;top:${e.y-20}px;color:${c};transition:all .8s;`;$('bilgi').append(x);requestAnimationFrame(()=>requestAnimationFrame(()=>{x.style.top=e.y-80+'px';x.style.opacity=0}));setTimeout(()=>x.remove(),900)}
@@ -79,22 +86,33 @@ const tus=(...k)=>k.some(x=>T[x])?1:0;
 
 // ---------- menuler ----------
 let mod='giris';const EK=['in','dur','son'];
-function ac(w){if(mod!=='oyun')return;birakHep();mod='menu';ses.tik();for(const k of EK)$(k).hidden=k!==w;if(w==='in')listele();$('dSil').textContent='Baştan başla'}
+let cift=null;function ac(w){if(mod!=='oyun')return;cift=null;birakHep();mod='menu';ses.tik();for(const k of EK)$(k).hidden=k!==w;if(w==='in')listele();$('dSil').textContent='Baştan başla'}
 function kapat(){for(const k of EK)$(k).hidden=true;mod='oyun';ses.tik()}
 $('inKap').onclick=$('dDev').onclick=$('sDev').onclick=kapat;
 $('dSes').onclick=()=>{K.ses=K.ses?0:1;sustur(!K.ses);$('dSes').textContent=K.ses?'Sesi kapat':'Sesi aç';kaydet()};
-$('dSil').onclick=()=>{if($('dSil').textContent!=='Emin misin? Kayıt silinir')return $('dSil').textContent='Emin misin? Kayıt silinir';const s=K.ses;K={...YENI(),ses:s};kaydet();for(const w of YB){w.can=w.max;w.yok=0;w.kiz=false;w.m.G.visible=true;w.p.set(w.ev.x,ground(w.ev.x,w.ev.z)+(w.uc||0),w.ev.z)}yuvayaDon();modelTak();gorevYaz();kapat()};
+$('dSil').onclick=()=>{if($('dSil').textContent!=='Emin misin? Kayıt silinir')return $('dSil').textContent='Emin misin? Kayıt silinir';const s=K.ses;K={...(KEY===DEMO?DEMOK():YENI()),ses:s};kaydet();yavruTak();for(const w of YB){w.can=w.max;w.yok=0;w.kiz=false;w.m.G.visible=true;w.p.set(w.ev.x,ground(w.ev.x,w.ev.z)+(w.uc||0),w.ev.z)}yuvayaDon();modelTak();gorevYaz();kapat()};
 const MAL={odun:'Odun',cevher:'Cevher',et:'Et'},SURE=60;let silId=0;
 const bedel=e=>8+e.lv;
+const YUM=()=>KEY===DEMO?20:60,ET=6;
+function yumurtaYaz(){if(K.yum){const k=(K.yum.bit-Date.now())/1000;return`<div class="yum"><i class="yumurta${k<=0?' hazir':''}" style="--r:${TIP[TUR[K.yum.c.tur].tip].renk}"></i><div><b>${k>0?'Yumurta kuluçkada':'Yumurta çatlıyor'}</b><small>${K.yum.ad}</small><div class="bar"><i style="width:${cl(100-k/YUM()*100,0,100)}%"></i></div></div><button class="ana" data-y="kir" ${k>0?'disabled':''}>${k>0?Math.ceil(k)+' sn':'Kabuğu kır'}</button></div>`}
+ if(cift)return`<div class="yum"><div><b>${cift.length?'Şimdi ikinci ejderhayı seç':'Birinci ejderhayı seç'}</b><small>Yavru türünü ve özelliğini anne ya da babasından alır. Tipler farklıysa rengi diğerine çeker.</small></div><button data-y="vaz">Vazgeç</button></div>`;
+ const az=K.ej.filter(yetiskin).length<2,dolu=K.ej.length>=6;return`<div class="yum"><div><b>Çiftleştirme</b><small>${az?'İki yetişkin ejderha gerekir (en az Sv. 3).':dolu?'İn dolu. Yavruya yer aç.':K.mal.et<ET?`Kuluçka için ${ET} et gerekir. Bir ejderhayı et toplamaya gönder.`:`İki ejderha seç. ${ET} et ve ${YUM()} saniye sürer.`}</small></div><button class="ana" data-y="sec" ${az||dolu||K.mal.et<ET?'disabled':''}>Çiftleştir</button></div>`}
+function ciftle(a,b){const m=Math.random()<.5,x=m?a:b,y=m?b:a,tx=TUR[x.tur].tip,ty=TUR[y.tur].tip;K.mal.et-=ET;
+ const rk=Math.random()<.08?'altin':tx!==ty?ty:(Math.random()<.5?x.rk:y.rk);const oz=Math.random()<.1?Object.keys(OZ)[Math.random()*5|0]:Math.random()<.5?x.oz:y.oz;
+ K.yum={bit:Date.now()+YUM()*1000,ad:`${TUR[a.tur].ad} ve ${TUR[b.tur].ad} yavrusu`,c:{tur:x.tur,lv:1,oz,rk,dog:1}};cift=null;document.querySelector('#in .kutu').scrollTop=0;ses.halka();kaydet()}
+$('liste').addEventListener('click',ev=>{const b=ev.target.closest('button[data-y]');if(!b||b.disabled)return;ses.tik();const y=b.dataset.y;
+ if(y==='sec')cift=[];if(y==='vaz')cift=null;if(y.startsWith('e')){const e=K.ej.find(x=>x.id==y.slice(1));if(cift&&e&&!cift.includes(e)){cift.push(e);if(cift.length===2)ciftle(...cift)}}
+ if(y==='kir'&&K.yum&&K.yum.bit<=Date.now()&&K.ej.length<6){const c={id:K.no++,...K.yum.c};K.ej.push(c);K.yum=null;ses.zafer();yavruTak();kaydet();kapat();sac(yv.p.clone().add(V(0,1.5,0)),TIP[TUR[c.tur].tip].renk,70,9,1.2);yaz(`${c.rk?RENK[c.rk].ad+' renkli ':''}${TUR[c.tur].ad} yavrusu doğdu!`,4);if(K.g===5)gorevIleri();return}
+ listele()});
 function listele(){$('malz').textContent=Object.entries(MAL).map(([k,a])=>`${a} ${K.mal[k]}`).join(',  ');
- $('liste').innerHTML=K.ej.map(e=>{const t=TUR[e.tur],s=stat(e),b=e.id===K.bin,kal=e.is?(e.is.bit-Date.now())/1000:0,n=bedel(e),ye=Object.values(K.mal).every(v=>v>=n);
-  return`<div class="ej${b?' bin':''}"><img src="${resim[e.tur]}" alt=""><div><b>${t.ad}</b> Sv. ${e.lv}<small style="color:${TIP[t.tip].renk}">${TIP[t.tip].ad}, ${TIP[TIP[t.tip].yener].ad} tipine güçlü</small><small>Can ${s.can}, hasar ${s.guc.toFixed(0)}, hız ${s.hiz.toFixed(0)}</small><small>${OZ[e.oz]}</small></div>`+(e.is?`<div class="bar"><i style="width:${cl(100-kal/SURE*100,0,100)}%"></i></div>`:'')+`<div class="d">`+(e.is?(kal>0?`<button disabled>${MAL[e.is.ne]} topluyor: ${Math.ceil(kal)} sn</button>`:`<button class="ana" data-a="al" data-i="${e.id}">${MAL[e.is.ne]} al</button>`):(b?`<button disabled>Üstündesin</button>`:`<button data-a="bin" data-i="${e.id}">Bin</button>`+Object.entries(MAL).map(([k,a])=>`<button data-a="is" data-n="${k}" data-i="${e.id}">${a}</button>`).join('')))+`<button data-a="guc" data-i="${e.id}" ${ye?'':'disabled'}>Güçlendir (${n}'er malzeme)</button>`+(!b&&!e.is&&K.ej.length>1?`<button data-a="sil" data-i="${e.id}">${silId===e.id?'Emin misin?':'Serbest bırak'}</button>`:'')+`</div></div>`}).join('')+(K.ej.length<2?'<p>Yeni ejderha yakalayınca buradan malzeme toplamaya gönderebilirsin. Bindiğin ejderha göreve gidemez.</p>':'')}
+ $('liste').innerHTML=yumurtaYaz()+K.ej.map(e=>{const t=TUR[e.tur],s=stat(e),b=e.id===K.bin,kal=e.is?(e.is.bit-Date.now())/1000:0,n=bedel(e),ye=Object.values(K.mal).every(v=>v>=n);
+  return`<div class="ej${b?' bin':''}"><img src="${resim[e.tur+(e.rk||'')]}" alt=""><div><b>${t.ad}</b> Sv. ${e.lv}${yetiskin(e)?'':', yavru'}<small style="color:${TIP[t.tip].renk}">${TIP[t.tip].ad}, ${TIP[TIP[t.tip].yener].ad} tipine güçlü</small><small>Can ${s.can}, hasar ${s.guc.toFixed(0)}, hız ${s.hiz.toFixed(0)}</small><small>${OZ[e.oz]}${e.rk?`. Renk: ${RENK[e.rk].ad}`:''}</small></div>`+(cift?`<div class="d"><button class="ana" data-y="e${e.id}" ${cift.includes(e)||!yetiskin(e)?'disabled':''}>${cift.includes(e)?'Seçildi':yetiskin(e)?'Seç':'Büyümesi gerek (Sv. 3)'}</button></div></div>`:(e.is?`<div class="bar"><i style="width:${cl(100-kal/SURE*100,0,100)}%"></i></div>`:'')+`<div class="d">`+(e.is?(kal>0?`<button disabled>${MAL[e.is.ne]} topluyor: ${Math.ceil(kal)} sn</button>`:`<button class="ana" data-a="al" data-i="${e.id}">${MAL[e.is.ne]} al</button>`):(b?`<button disabled>Üstündesin</button>`:`<button data-a="bin" data-i="${e.id}" ${yetiskin(e)?'':'disabled'}>${yetiskin(e)?'Bin':'Sv. 3 olunca binilir'}</button>`+Object.entries(MAL).map(([k,a])=>`<button data-a="is" data-n="${k}" data-i="${e.id}">${a}</button>`).join('')))+`<button data-a="guc" data-i="${e.id}" ${ye?'':'disabled'}>Güçlendir (${n}'er malzeme)</button>`+(!b&&!e.is&&K.ej.length>1?`<button data-a="sil" data-i="${e.id}">${silId===e.id?'Emin misin?':'Serbest bırak'}</button>`:'')+`</div></div>`)}).join('')+(K.ej.length<2?'<p>Yeni ejderha yakalayınca buradan malzeme toplamaya gönderebilirsin. Bindiğin ejderha göreve gidemez.</p>':'')}
 $('liste').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]');if(!b)return;const e=K.ej.find(x=>x.id==b.dataset.i),a=b.dataset.a;if(!e)return;ses.tik();if(a!=='sil')silId=0;
- if(a==='bin'){K.bin=e.id;modelTak(false);P.can=P.st.can*Math.max(.3,P.can/P.st.can)}
+ if(a==='bin'){K.bin=e.id;modelTak(false);yavruTak();P.can=P.st.can*Math.max(.3,P.can/P.st.can)}
  if(a==='is'){e.is={ne:b.dataset.n,bit:Date.now()+SURE*1000};if(K.g===2){gorevIleri()}}
  if(a==='al'){const n=Math.round((12+e.lv)*(e.oz==='toplayici'?1.5:1));K.mal[e.is.ne]+=n;delete e.is;ses.halka()}
- if(a==='guc'){const n=bedel(e);if(Object.values(K.mal).every(v=>v>=n)){for(const k in K.mal)K.mal[k]-=n;e.lv++;ses.zafer();if(e.id===K.bin)modelTak()}}
- if(a==='sil'){if(silId===e.id){K.ej=K.ej.filter(x=>x!==e);silId=0}else silId=e.id}
+ if(a==='guc'){const n=bedel(e);if(Object.values(K.mal).every(v=>v>=n)){for(const k in K.mal)K.mal[k]-=n;e.lv++;ses.zafer();if(e.id===K.bin)modelTak();yavruTak()}}
+ if(a==='sil'){if(silId===e.id){K.ej=K.ej.filter(x=>x!==e);silId=0;yavruTak()}else silId=e.id}
  kaydet();listele()});
 
 // ---------- dovus ----------
@@ -124,7 +142,7 @@ function yabani(w,dt,t){if(w.yok>0){w.yok-=dt;if(w.yok<=0){w.can=w.max;w.kiz=fal
 let Y=null;
 const yakin=()=>{let b=null,bd=19;for(const w of YB){if(w.yok>0||w.can/w.max>.5)continue;const d=w.p.distanceTo(P.p);if(d<bd){bd=d;b=w}}return b};
 function yakalaBasla(){if(mod!=='oyun')return;const w=yakin();if(!w)return;if(K.ej.length>=6)return yaz('İn dolu. Önce bir ejderhayı serbest bırak');if(K.ruh<500)return yaz('Ruh gücün az. Biraz bekle ya da dövüş');
- birakHep();mod='yakala';for(const m of mer)sc.remove(m.s);mer.length=0;Y={w,x:.3,y:-.2,vx:0,vy:0,ev:.12,t:0,yon:rnd(0,6),yt:0,zor:.64+w.lv*.02+w.can/w.max*.7,by:w.p.y};w.m.rider.visible=true;ben.rider.visible=false;w.m.jaw=1.6;ses.kukre();$('hud').hidden=true;$('yk').hidden=false;$('yad').textContent=`${TUR[w.tur].ad} Sv. ${w.lv}`}
+ birakHep();mod='yakala';for(const m of mer)sc.remove(m.s);mer.length=0;{const a=Math.atan2(P.p.x-w.p.x,P.p.z-w.p.z)||0,g=26;P.p.x=w.p.x+Math.sin(a)*g;P.p.z=w.p.z+Math.cos(a)*g;P.p.y=Math.max(P.p.y,ground(P.p.x,P.p.z)+3);P.fly=true;P.v.set(0,0,0)}Y={w,x:.3,y:-.2,vx:0,vy:0,ev:.12,t:0,yon:rnd(0,6),yt:0,zor:.64+w.lv*.02+w.can/w.max*.7,by:w.p.y};w.m.rider.visible=true;ben.rider.visible=false;w.m.jaw=1.6;ses.kukre();$('hud').hidden=true;$('yk').hidden=false;$('yad').textContent=`${TUR[w.tur].ad} Sv. ${w.lv}`}
 function yakala(dt,t){const w=Y.w;Y.t+=dt;Y.yt-=dt;if(Y.yt<=0){Y.yt=rnd(.7,1.5);Y.yon=rnd(0,6.28);w.m.jaw=.5;if(Math.random()<.5)ses.kanat()}
  const ix=cl((YN.r||tus('KeyD','ArrowRight'))-(YN.l||tus('KeyA','ArrowLeft')),-1,1),iy=cl((YN.d||tus('KeyS','ArrowDown'))-(YN.u||tus('KeyW','ArrowUp')),-1,1);
  const f=1.15*Y.zor*Math.min(1,.45+Y.t*.18);Y.vx+=(Math.cos(Y.yon)*f+Y.x*.7+ix*2.9)*dt;Y.vy+=(Math.sin(Y.yon)*f+Y.y*.7+iy*2.9)*dt;const s=Math.exp(-2.1*dt);Y.vx*=s;Y.vy*=s;Y.x+=Y.vx*dt;Y.y+=Y.vy*dt;let r=Math.hypot(Y.x,Y.y);if(r>1){Y.x/=r;Y.y/=r;Y.vx*=.2;Y.vy*=.2;r=1}
@@ -175,17 +193,20 @@ function arayuz(dt,t){$('can').style.width=P.can/P.st.can*100+'%';$('guc').style
 // ---------- dongu ----------
 let t=0,son=0,kare=0,sure=0,kayT=5;
 function adim(dt){t+=dt;
- if(mod==='oyun')oyuncu(dt,t);else if(ben&&mod!=='menu'){ben.G.position.copy(P.p);ben.update(dt,{fly:P.fly,speed:0,climb:0})}
+ if(mod==='oyun'){oyuncu(dt,t);yavru(dt,t)}
+ else if(ben&&mod!=='menu'){ben.G.position.copy(P.p);ben.update(dt,{fly:P.fly,speed:0,climb:0})}
  if(mod==='yakala')yakala(dt,t);if(mod==='oyun'||mod==='giris'){for(const w of YB)yabani(w,dt,t);mermiler(dt)}
- if(mod!=='menu'){parcacik(dt);kamera(dt,t)}else{listT-=dt;if(listT<0&&!$('in').hidden){listT=1;if(K.ej.some(e=>e.is))listele()}}
+ if(mod!=='menu'){parcacik(dt);kamera(dt,t)}else{listT-=dt;if(listT<0&&!$('in').hidden){listT=1;if(K.ej.some(e=>e.is)||K.yum)listele()}}
  if(mod==='oyun')arayuz(dt,t);hms.forEach(m=>m.rotation.z+=dt*.3);kayT-=dt;if(kayT<0){kayT=8;if(mod==='oyun')kaydet()}
  D.tick(t,Y?Y.w.p:P.p)}
 function dongu(n){requestAnimationFrame(dongu);const g=(n-son)/1000;son=n;if(document.hidden)return;adim(Math.min(g,.05));ren.render(sc,cam);
  // yavas telefonda cozunurlugu dusur
  if(g<.5){sure+=g;kare++}if(sure>2.5){const f=kare/sure;if(f<34&&dpr>.75&&mod!=='menu'){dpr=Math.max(.75,dpr*.84);boyut()}else if(f<22&&D.L.shadow.mapSize.x>512){D.L.shadow.mapSize.set(512,512);D.L.shadow.map?.dispose();D.L.shadow.map=null}sure=kare=0}}
-yuvayaDon();modelTak();gorevYaz();P.p.y=ground(P.p.x,P.p.z);sustur(!K.ses);$('dSes').textContent=K.ses?'Sesi kapat':'Sesi aç';
+yuvayaDon();modelTak();yavruTak();gorevYaz();P.p.y=ground(P.p.x,P.p.z);sustur(!K.ses);$('dSes').textContent=K.ses?'Sesi kapat':'Sesi aç';
 $('basla').disabled=false;$('basla').textContent=K.g||K.h?'Devam et':'Oyna';
+const DEMOK=()=>({...YENI(),g:5,h:5,ej:['alaz','yosun','firtina','gece'].map((tur,i)=>({id:i+1,tur,lv:8,oz:['nefes','dayanikli','cevik','guclu'][i]})),no:5,mal:{odun:30,cevher:30,et:30}});
+$('demo').disabled=false;$('demo').onclick=()=>{KEY=DEMO;K=DEMOK();try{const s=JSON.parse(localStorage.getItem(DEMO));if(s&&s.ej?.length&&s.ej.every(e=>TUR[e.tur]))K={...K,...s}}catch(e){}modelTak();yavruTak();gorevYaz();$('basla').onclick()};
 $('basla').onclick=()=>{sesBasla();$('giris').hidden=true;$('hud').hidden=false;mod='oyun';ilk=true;yaz(GOREV[K.g].t(),4);ses.kanat()};
 document.addEventListener('gesturestart',e=>e.preventDefault());
-window.__oyun={get K(){return K},P,YB,HL,YN,G,get Y(){return Y},get mod(){return mod},adim,ciz:()=>ren.render(sc,cam),kam:v=>kx=v,ren};
+window.__oyun={get K(){return K},yv,get ben(){return ben},P,YB,HL,YN,G,get Y(){return Y},get mod(){return mod},adim,ciz:()=>ren.render(sc,cam),kam:v=>kx=v,ren};
 requestAnimationFrame(n=>{son=n;dongu(n)});
