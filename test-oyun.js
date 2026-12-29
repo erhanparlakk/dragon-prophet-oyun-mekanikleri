@@ -18,7 +18,7 @@ const {chromium}=require('playwright');const dir=process.argv[2]||'onizleme',yar
   // modeller arka planda iner, zamanlayicilar gercek saatle calisir
   window.bekle=async(f,sn=20)=>{const t=Date.now();while(!f()&&Date.now()-t<sn*1000){if(o.mod==='konus')o.kapatKonus();await new Promise(r=>setTimeout(r,60))}return!!f()};
   window.binek=()=>o.K.ej.find(e=>e.id===o.K.bin);
-  window.binSec=tur=>{const e=o.K.ej.find(e=>e.tur===tur);if(!e||o.K.bin===e.id)return;delete e.is;document.querySelector('#bIn').click();document.querySelector(`[data-a=bin][data-i="${e.id}"]`).click();document.querySelector('#inKap').click()};
+  window.binSec=async tur=>{await bekle(()=>o.mod==='oyun'&&o.K.soz>=o.K.g);const e=o.K.ej.find(e=>e.tur===tur);if(!e||o.K.bin===e.id)return;delete e.is;document.querySelector('#bIn').click();document.querySelector(`[data-a=bin][data-i="${e.id}"]`).click();document.querySelector('#inKap').click()};
   window.gorev=async()=>{const K=o.K,g0=K.g,g=o.GOREV[g0],r={g:g0,tip:g.tip};sayac.olum=0;sayac.sure=0;await bekle(()=>K.soz>=g0&&o.mod==='oyun');
    if(g.tip==='halka')while(K.g===g0&&sayac.sure<200){const n=K.n;let q=0;while(K.n===n&&K.g===g0&&q<40)q+=git(()=>o.HL[n].clone(),.5,1)+.03}
    if(g.tip==='avla'){await bekle(()=>o.hazir('kuzgun'));while(K.g===g0&&sayac.sure<240){const d=o.DU.find(d=>d.k==='kuzgun'&&d.yok<=0);if(d)dov(d,()=>0,30);else git(()=>o.hedefYer(),45,20)+(ad1(),0)}}
