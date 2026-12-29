@@ -138,8 +138,9 @@ for n,p in zip(nl,parca):
     else:
         d_,ix=cKDTree(p['v']).query(co[q]);cw=p['cene'][ix]*(co[q][:,0]>3.4);k_=np.where(cw>.03,2,0).astype(float);w_=np.where(k_==2,cw,0.);bacakK(co[q],k_,w_);Kk[q]=k_;Ww[q]=w_
         SK=(co[q].copy(),k_.copy(),w_.copy())
-N0,N1=nor(co,F),nor(fo,F);key=np.concatenate([li[:,None],np.round(U*8192).astype(np.int64)],1);_,ilk,ters=np.unique(key,axis=0,return_index=True,return_inverse=True);vi=li[ilk]
-CIK={'skin':dict(p=co[vi],n=N0[vi],fp=fo[vi],fn=N1[vi],uv=U[ilk],k=Kk[vi],w=Ww[vi],i=ters.reshape(-1,3))}
+# deri orgusu ice donuk gelir, disa cevir
+N0,N1=nor(co,F[:,::-1]),nor(fo,F[:,::-1]);key=np.concatenate([li[:,None],np.round(U*8192).astype(np.int64)],1);_,ilk,ters=np.unique(key,axis=0,return_index=True,return_inverse=True);vi=li[ilk]
+CIK={'skin':dict(p=co[vi],n=N0[vi],fp=fo[vi],fn=N1[vi],uv=U[ilk],k=Kk[vi],w=Ww[vi],i=ters.reshape(-1,3)[:,::-1])}
 # sert parcalar
 for ob in list(bpy.data.objects):
     if ob.name.startswith('pence'): pass

@@ -1,5 +1,5 @@
 import {THREE,V,ss} from './lib.js';
-import {TIP,TUR,RENK,makeDragon,iste,hazir,melezi,merged,SEAT} from './ejderha.js';
+import {TIP,TUR,RENK,makeDragon,iste,hazir,melezi,merged} from './ejderha.js';
 import {build,height,ground,bolge,dokular,HARITA,IN,YER,KALE,YAZIT,OCAK,BUZ,KUL} from './dunya.js';
 import {ses,basla as sesBasla,sustur,duraklat,muzik,kipSec} from './ses.js';
 import {KIM,BOLUM,GOREV,SON} from './hikaye.js';
@@ -84,7 +84,7 @@ const SANDIK=[[-78,64],[28,-8],[60,-78],[-150,-20],[-60,-150],[-196,-262],[228,-
 const sanM=(()=>{const G=new THREE.Group(),m=c=>new THREE.MeshStandardMaterial({color:c}),ad=(g,c,x,y,z,r)=>{const q=new THREE.Mesh(g,m(c));q.position.set(x,y,z);if(r)q.rotation.z=r;G.add(q)};ad(new THREE.BoxGeometry(2,1.1,1.3),'#6b3f22',0,.55,0);ad(new THREE.CylinderGeometry(.65,.65,2,14,1,false,0,Math.PI),'#7d4b28',0,1.1,0,Math.PI/2);for(const x of[-.75,0,.75]){ad(new THREE.BoxGeometry(.16,1.16,1.36),'#d8a840',x,.56,0);ad(new THREE.CylinderGeometry(.69,.69,.16,14,1,false,0,Math.PI),'#d8a840',x,1.1,0,Math.PI/2)}ad(new THREE.BoxGeometry(.4,.4,.2),'#f3cf6a',0,.95,.68);return merged(G,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.15}))})();
 const SN=SANDIK.map(([x,z],i)=>{const m=sanM.clone();m.scale.setScalar(1.5);m.position.set(x,Math.max(height(x,z),.2)-.1,z);m.rotation.y=i*1.7;const s=topuz('#ffcf5a');s.scale.setScalar(9);s.position.copy(m.position);s.position.y+=2;sc.add(m);return{m,s,p:m.position}});
 const yumM=new THREE.Mesh(new THREE.SphereGeometry(.42,20,16),new THREE.MeshStandardMaterial({color:'#2a1512',emissive:'#ff4a10',emissiveIntensity:.7,roughness:.3}));yumM.scale.set(1,1.35,1);
-function yumTak(){yumM.visible=K.g>=11&&K.g<=13;yumM.position.set(0,2.75,-.75);ben?.G.add(yumM)}
+function yumTak(){yumM.visible=K.g>=11&&K.g<=13;yumM.position.set(0,(ben?ben.sirt(-1.1):2.8)+.24,-1.1);ben?.G.add(yumM)}
 
 // ---------- gorevler ----------
 const kalan=(L)=>L.map((p,i)=>({p,i})).filter(q=>!K.yap.includes(q.i)),enyakin=L=>{let b=null,d=1e9;for(const q of L){const l=Math.hypot(q.p.x-P.p.x,q.p.z-P.p.z);if(l<d){d=l;b=q}}return b};

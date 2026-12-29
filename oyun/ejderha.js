@@ -15,7 +15,7 @@ export const TUR={
  kaya:{ad:'Taşsırt',ten:[1.3,1.08,.86],tip:'tas',can:175,guc:13,hiz:23,zar:'#9a7248',puruz:.85,boy:1.12,yer:'Kül Adası\'nın kıyısı'},
  gok:{ad:'Şimşekpençe',ten:[1.75,1.5,.62],tip:'firtina',can:122,guc:14,hiz:34,zar:'#ffd83a',puruz:.4,melez:['alaz','firtina']},
  batak:{ad:'Bataklık Naibi',ten:[1.15,1.4,.8],tip:'golge',can:150,guc:13,hiz:28,zar:'#a65cc4',puruz:.35,kiv:1,melez:['yosun','gece']},
- safak:{ad:'Şafakkanat',ten:[2.1,1.62,1.05],tip:'buz',can:135,guc:15,hiz:33,zar:'#ffc56a',puruz:.35,melez:['alaz','kiragi']},
+ safak:{ad:'Şafakkanat',ten:[2.1,1.4,.75],tip:'buz',can:135,guc:15,hiz:33,zar:'#ffc56a',puruz:.35,melez:['alaz','kiragi']},
  karakor:{ad:'Karakor',ten:[1.7,1.45,1.4],tip:'alev',can:180,guc:17,hiz:30,zar:'#ff4a14',puruz:.55,kor:1,boy:1.1,yer:'Yanardağın krateri'}
 };
 export const melezi=(a,b)=>Object.keys(TUR).find(k=>TUR[k].melez&&(TUR[k].melez.join()===a+','+b||TUR[k].melez.join()===b+','+a));
@@ -32,7 +32,9 @@ function geo(o,f){const g=new THREE.BufferGeometry(),A=(n,a,s)=>g.setAttribute(n
 export function merged(root,mat){const m=new THREE.Mesh(geo(collect(root,()=>true)),mat);m.castShadow=m.receiveShadow=true;return m}
 
 const HIP=[V(.5,1.8,-1.7),V(-.5,1.8,-1.7),V(.5,1.9,.9),V(-.5,1.9,.9)];
-export const SEAT=V(0,2.86,.5);
+// binicinin ve yumurtanin oturacagi sirt yuksekligi, dikenler dahil
+function sirt(g,z){let y=0;for(const[a,e]of[[g.skin,.02],[g.hard,-.12]]){const p=a.attributes.position;for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i))<.35&&Math.abs(p.getZ(i)-z)<.28)y=Math.max(y,p.getY(i)+e)}return y}
+const eyer=()=>{const G=new THREE.Group(),m=c=>new THREE.MeshStandardMaterial({color:c}),ad=(x,y,z,a,b,d,c)=>{const q=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),m(c));q.scale.set(a,b,d);q.position.set(x,y,z);G.add(q)};ad(0,-.2,.06,.5,.2,.56,'#5a3320');ad(0,-.26,.06,.62,.2,.66,'#7d2230');ad(0,.0,.5,.2,.16,.1,'#4a2818');ad(0,.02,-.38,.32,.18,.1,'#4a2818');return G};
 
 const M_={};
 // tek dosya: basta json, ardindan sikistirilmis tam sayi diziler
@@ -75,10 +77,10 @@ export function makeDragon(kind,rk){const g=M_[kind],t=TUR[kind]||DUSMAN[kind],G
  if(t.kor){mats.mem.emissiveIntensity=.55;mats.skin.userData.kor=1}
  const dep=patch(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:D}),U);
  for(const k in mats){const m=new THREE.Mesh(g[k],patch(mats[k],U));m.castShadow=k!=='eye';m.receiveShadow=k==='skin';m.customDepthMaterial=dep;m.frustumCulled=false;G.add(m)}
- if(!riderGeo){setQ(.55);riderMat=new M({vertexColors:true,roughness:.65,side:D});riderGeo=merged(rider({cape:.95,capeDrop:.3}),riderMat).geometry;setQ(1)}
- const R=new THREE.Mesh(riderGeo,riderMat);R.castShadow=true;R.scale.setScalar(1.15);R.position.copy(SEAT);R.visible=false;G.add(R);
+ if(!riderGeo){setQ(.55);riderMat=new M({vertexColors:true,roughness:.65,side:D});const bg=new THREE.Group();bg.add(rider({cape:.95,capeDrop:.3}),eyer());riderGeo=merged(bg,riderMat).geometry;setQ(1)}
+ const R=new THREE.Mesh(riderGeo,riderMat);R.castShadow=true;R.scale.setScalar(1.15);R.position.set(0,sirt(g,.5)+.2,.5);R.visible=false;G.add(R);
  let ph=Math.random()*6,walk=0,tail=Math.random()*9;
- return{G,U,kind,rider:R,sil(){for(const k in mats)mats[k].dispose();dep.dispose()},saydam(v){for(const k in mats){const m=mats[k];m.transparent=v<1;m.opacity=v;m.depthWrite=true}},golge(v){for(const m of G.children)if(m!==R&&m.material!==mats.eye)m.castShadow=v},jaw:0,look:0,nod:0,flash(c){for(const k of['skin','hard'])mats[k].emissive.set(c||'#000')},
+ return{G,U,kind,rider:R,sirt:z=>sirt(g,z),sil(){for(const k in mats)mats[k].dispose();dep.dispose()},saydam(v){for(const k in mats){const m=mats[k];m.transparent=v<1;m.opacity=v;m.depthWrite=true}},golge(v){for(const m of G.children)if(m!==R&&m.material!==mats.eye)m.castShadow=v},jaw:0,look:0,nod:0,flash(c){for(const k of['skin','hard'])mats[k].emissive.set(c||'#000')},
   // s: {fly 0-1, speed, climb, dash}
   update(dt,s){const L=(u,v,r)=>u.value+=(v-u.value)*Math.min(1,dt*r);L(U.uFold,s.fly?0:1,5);L(U.uFly,s.fly?1:0,5);
    const rate=s.dash?13:s.climb>1?9:s.speed>14?4.2:6.2;ph+=dt*rate;U.uT.value=ph;const amp=s.dash?.6:s.speed>14&&s.climb<=1?.24:.5;L(U.uFlap,.1+Math.sin(ph)*amp,14);
